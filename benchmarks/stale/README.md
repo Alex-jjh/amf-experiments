@@ -1,49 +1,19 @@
 # STALE Benchmark Integration
 
-## Paper
+**Paper**: "Can LLM Agents Know When Their Memories Are No Longer Valid?" (arXiv:2605.06527)
+**GitHub**: https://github.com/icedreamc/STALE
+**Dataset**: https://huggingface.co/datasets/STALEproj/STALE (400 entries, CC BY 4.0)
 
-**"STALE: Detecting Staleness in LLM Agent Memory"**
-- arXiv: 2605.06527 (published 2026-05-15)
-- Key finding: Even frontier LLMs only achieve 55.2% accuracy on implicit contradiction detection
+## What It Tests
 
-## Dataset Status
+Whether a memory system can detect implicit conflicts — later observations that invalidate earlier memories.
 
-As of 2026-05-20, the dataset may not yet be publicly released. Check:
-- HuggingFace: https://huggingface.co/datasets (search "STALE")
-- Paper authors' GitHub (check paper for links)
-- OpenReview (if submitted to a venue)
-
-## When Dataset is Available
-
-Place it at:
-```
-benchmarks/data/stale/
-```
-
-Expected format (from paper description):
-- Pairs of (old_memory, new_information)
-- Labels: contradicts / does_not_contradict
-- Categories: explicit contradiction, implicit contradiction (state update), temporal update
-
-## Mock Data
-
-`mock_stale.py` generates 50 synthetic pairs (25 true contradictions + 25 non-contradictions)
-for pipeline testing while awaiting the real dataset.
-
-## Running
+## How to Run
 
 ```bash
-# With mock data
-python -m benchmarks.stale.run_stale
-
-# With real data (when available)
-python -m benchmarks.stale.run_stale --data benchmarks/data/stale/test.json
+cd ~/workspace/agent-memory-project/amf-experiments/
+source .venv/bin/activate
+python -m benchmarks.stale.run_stale --provider bedrock
 ```
 
-## Metrics
-
-- **TDA (True Detection Accuracy)**: Overall accuracy
-- **TPR (True Positive Rate)**: Fraction of real contradictions detected
-- **FPR (False Positive Rate)**: Fraction of non-contradictions incorrectly flagged
-- **TNR (True Negative Rate)**: Fraction of non-contradictions correctly passed
-- **FNR (False Negative Rate)**: Fraction of real contradictions missed
+Results go to `runs/<timestamp>_stale/`.
