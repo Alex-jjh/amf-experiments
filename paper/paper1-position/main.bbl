@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{10}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,24 +9,6 @@
 John~R Anderson.
 \newblock Acquisition of cognitive skill.
 \newblock \emph{Psychological Review}, 89\penalty0 (4):\penalty0 369, 1982.
-
-\bibitem[Authors(2026)]{beam2026}
-BEAM Authors.
-\newblock Beyond a million tokens: Benchmarking and enhancing long-term memory
-  in llms.
-\newblock \emph{ICLR}, 2026.
-
-\bibitem[Authors(2025{\natexlab{a}})]{longmemeval2025}
-LongMemEval Authors.
-\newblock Longmemeval: Benchmarking chat assistants on long-term interactive
-  memory.
-\newblock \emph{ICLR}, 2025{\natexlab{a}}.
-
-\bibitem[Authors(2025{\natexlab{b}})]{versionrag2025}
-VersionRAG Authors.
-\newblock Versionrag: Version-aware retrieval-augmented generation for evolving
-  documents.
-\newblock \emph{arXiv preprint arXiv:2510.08109}, 2025{\natexlab{b}}.
 
 \bibitem[Baddeley and Hitch(1974)]{baddeley1974}
 Alan~D Baddeley and Graham Hitch.
@@ -45,29 +27,10 @@ Allan~M Collins and M~Ross Quillian.
 \newblock \emph{Journal of Verbal Learning and Verbal Behavior}, 8\penalty0
   (2):\penalty0 240--247, 1969.
 
-\bibitem[Du(2026)]{utdallas2026}
-Various Du.
-\newblock Memory for autonomous llm agents: Mechanisms, evaluation, and
-  emerging frontiers.
-\newblock \emph{arXiv preprint}, 2026.
-
-\bibitem[Myakala et~al.(2026)Myakala, Agrawal, and Manche]{beliefshift2026}
-Praveen~Kumar Myakala, Manan Agrawal, and Rahul Manche.
-\newblock Beliefshift: Benchmarking temporal belief consistency and opinion
-  drift in llm agents.
-\newblock \emph{arXiv preprint arXiv:2603.23848}, 2026.
-
 \bibitem[of~Georgia(2026)]{grady2026}
 University of~Georgia.
 \newblock Ai never forgets: Exploring users' perceptions of ai memory.
 \newblock \url{https://grady.uga.edu/research/ai-never-forgets}, 2026.
-
-\bibitem[Pulipaka et~al.(2026)Pulipaka, Chen, Sharma, Bajwa, Raina, and
-  Sheth]{persistbench2026}
-Sidharth Pulipaka, Oliver Chen, Manas Sharma, Taaha~S Bajwa, Vyas Raina, and
-  Ivaxi Sheth.
-\newblock Persistbench: When should long-term memories be forgotten by llms?
-\newblock \emph{arXiv preprint arXiv:2602.01146}, 2026.
 
 \bibitem[Squire(1992)]{squire1992}
 Larry~R Squire.
@@ -85,6 +48,13 @@ Letta Team.
 Mem0 Team.
 \newblock Mem0: The memory layer for ai agents.
 \newblock \url{https://mem0.ai}, 2024.
+
+\bibitem[{TODO: Full author list}(2026)]{beam2026}
+{TODO: Full author list}.
+\newblock Beyond a million tokens: Benchmarking and enhancing long-term memory
+  in llms.
+\newblock \emph{ICLR}, 2026.
+\newblock arXiv:2510.27246.
 
 \bibitem[Tulving(1972)]{tulving1972}
 Endel Tulving.
