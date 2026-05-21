@@ -1,0 +1,64 @@
+\section{Theoretical Foundations}
+
+AMF's architecture is not ad hoc---it operationalizes well-established models from cognitive science, operating systems, and knowledge representation. This section traces the theoretical lineage of each design decision.
+
+\subsection{Cognitive Science: Four Memory Systems}
+
+The distinction between memory types has been a cornerstone of cognitive psychology since Tulving's seminal work \cite{tulving1972}:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Episodic memory}: Personal experiences bound to specific times and contexts. Characterized by temporal decay, susceptibility to interference, and update-on-contradiction \cite{loftus1975}. AMF's primary focus.
+    \item \textbf{Semantic memory}: Decontextualized world knowledge. Does not decay but may be revised through version updates \cite{collins1969}.
+    \item \textbf{Procedural memory}: Implicit skills acquired through practice. Strengthened by successful application, weakened by failure \cite{anderson1982,squire1992}.
+    \item \textbf{Working memory}: Capacity-limited active processing buffer \cite{baddeley1974,miller1956}. Corresponds to the LLM context window.
+\end{itemize}
+
+\noindent Each type requires distinct lifecycle management---a key insight that existing unified-memory systems (Mem0, Letta) overlook by treating all memories identically.
+
+\subsection{Decay and Activation: From Continuous to Discrete}
+
+ACT-R \cite{anderson2004} models memory retrieval through \textit{activation levels} following power-law decay:
+\begin{equation}
+    A_i = \ln\left(\sum_{j=1}^{n} t_j^{-d}\right)
+\end{equation}
+where $t_j$ are times since each access and $d \approx 0.5$ is the decay rate. A memory is retrievable only when $A_i$ exceeds a threshold $\tau$.
+
+AMF \textit{discretizes} this continuous activation into four explicit states:
+\begin{itemize}[leftmargin=*]
+    \item $A_i > \tau_{\text{promote}}$: \textsc{Decided} (high-value, protected)
+    \item $\tau_{\text{forget}} < A_i \leq \tau_{\text{promote}}$: \textsc{Active} (normal retrieval)
+    \item $A_i \leq \tau_{\text{forget}}$: \textsc{Archived} (excluded from default retrieval, recoverable)
+    \item Explicit expiration: \textsc{Expired} (terminal, not recoverable)
+\end{itemize}
+
+\noindent This discretization sacrifices granularity for \textit{interpretability}: users and developers can understand exactly what ``archived'' means, unlike a continuous score of 0.037.
+
+\subsection{Truth Maintenance and Belief Revision}
+
+Truth Maintenance Systems (TMS) \cite{dekleer1986} label beliefs as IN, OUT, or UNKNOWN with dependency-directed transitions triggered by contradictions. When a justification for a belief is invalidated, the belief transitions to OUT and dependent beliefs are re-evaluated.
+
+AMF adapts this principle:
+\begin{itemize}[leftmargin=*]
+    \item Contradiction detection ($\approx$ justification invalidation) triggers Active $\to$ Archived
+    \item Cascade reasoning ($\approx$ dependency propagation) identifies downstream affected memories
+    \item The \texttt{superseded\_by} field ($\approx$ TMS dependency link) records provenance
+\end{itemize}
+
+\subsection{Operating Systems: Page Replacement and Garbage Collection}
+
+The OS memory hierarchy provides operational precedent:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Page replacement} (Clock/LRU): Pages transition from referenced $\to$ unreferenced $\to$ evicted \cite{tanenbaum2014}. AMF's Active $\to$ Archived mirrors this.
+    \item \textbf{Generational GC} \cite{ungar1984}: Most objects are short-lived (``infant mortality''). Survivors are promoted to older generations with less frequent collection. AMF's PromotionPredicate implements exactly this.
+    \item \textbf{MemGPT} \cite{packer2023}: Directly applies virtual memory paging to LLM context management, validating the analogy.
+\end{itemize}
+
+\subsection{Synthesis: Why Discrete States?}
+
+Existing agent memory systems use either (a) no lifecycle management (Mem0, Letta), (b) continuous decay (CortexGraph), or (c) capacity-triggered eviction (StageMem). AMF's discrete states offer three unique advantages:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Intent encoding}: ``Archived'' means deliberately removed due to contradiction; ``Expired'' means explicitly invalidated. Continuous decay cannot distinguish these.
+    \item \textbf{Recoverability}: Archived memories can be reactivated; expired cannot. This mirrors the episodic/semantic distinction (personal facts may be re-validated; expired TTLs cannot).
+    \item \textbf{Auditability}: Each state transition has a recorded reason, enabling user inspection and trust.
+\end{enumerate}

@@ -1,0 +1,52 @@
+\section{Evaluation Protocol}
+
+No single benchmark tests the complete memory lifecycle. We propose a composite evaluation strategy.
+
+\subsection{Proposed Benchmark Suite}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llll}
+\toprule
+\textbf{Benchmark} & \textbf{Tests} & \textbf{AMF Capability} & \textbf{Baseline} \\
+\midrule
+STALE \cite{stale2026} & Implicit conflict detection & Contradiction + cascade & 55.2\% (best model) \\
+PersistBench \cite{persistbench2026} & When to forget & Archival precision & 53\% failure rate \\
+VersionQA \cite{versionrag2025} & Temporal version queries & Bitemporal fields & 58\% (naive RAG) \\
+BEAM \cite{beam2026} & Scale degradation (10M) & Active archival & Mem0: 91.6$\to$48.6\% \\
+BeliefShift \cite{beliefshift2026} & Belief revision dynamics & State transitions & New benchmark \\
+LongMemEval \cite{longmemeval2025} & 5-dimension comprehensive & Multi-signal retrieval & Established \\
+\bottomrule
+\end{tabular}
+\caption{Composite benchmark suite for lifecycle-managed memory evaluation.}
+\label{tab:benchmarks}
+\end{table}
+
+\subsection{Novel Metrics}
+
+Beyond existing benchmarks, we propose lifecycle-specific metrics:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Staleness Intrusion Rate (SIR)}: Fraction of retrieved memories that are stale/contradicted. AMF targets SIR $= 0$ via architectural exclusion of archived nodes.
+    \item \textbf{State Transition Accuracy}: Whether transitions are correct (should archive $\to$ did archive).
+    \item \textbf{Archival Precision}: Fraction of archived memories that genuinely needed archival (vs. over-aggressive pruning reducing QA accuracy).
+    \item \textbf{Maintenance Cost per Transition}: LLM calls + latency per state change---addressing the ``frequently overlooked'' cost dimension \cite{utdallas2026}.
+\end{itemize}
+
+\subsection{Preliminary Results}
+
+\todo{Fill with STALE results once available}
+
+\todo{Fill with LoCoMo 4-condition ablation (current data shows SIR=0 for lifecycle conditions, QA tradeoff under investigation)}
+
+\subsection{Parameter Sensitivity}
+
+The lifecycle parameters (half\_life, forget\_threshold, min\_inactive\_days) control the precision-recall tradeoff between staleness prevention and information preservation:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Aggressive} (half\_life=14d, threshold=0.1): SIR=0 but QA drops 40\% (over-archival)
+    \item \textbf{Conservative} (half\_life=30d, threshold=0.05): SIR=0.014 but QA drops only 18\%
+    \item \textbf{Reference systems}: CortexGraph uses threshold=0.05, Quick Desktop uses 30d trim halflife
+\end{itemize}
+
+\noindent The optimal operating point is application-dependent---personal assistants favor aggressive staleness removal, enterprise agents favor conservative retention.

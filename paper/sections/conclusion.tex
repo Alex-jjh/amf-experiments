@@ -1,0 +1,9 @@
+\section{Conclusion}
+
+We have presented Agent Memory Fabric (AMF), a lifecycle-managed memory framework that treats agent memory as a stateful process rather than a passive store. By grounding the architecture in cognitive science (Tulving's taxonomy, ACT-R activation dynamics, Baddeley's working memory model) and engineering precedent (OS page replacement, Truth Maintenance Systems, generational GC), we establish a principled foundation for discrete lifecycle states in agent memory.
+
+AMF occupies a genuinely unoccupied architectural position: no existing system combines discrete named states with semantic contradiction detection and cascade invalidation reasoning. The framework's parameter-driven universality enables the same architecture to serve personal assistants (aggressive staleness removal), enterprise agents (conservative permanent retention), and coding assistants (confidence-gated procedures)---through configuration, not architectural change.
+
+We believe the field of agent memory is at an inflection point: as agents move from single-session demos to long-horizon deployment, the ``append-and-retrieve'' paradigm will prove insufficient. Active lifecycle management---knowing what to remember, what to forget, and what has become stale---is not a luxury but a necessity. AMF provides one principled answer to this challenge.
+
+\paragraph{Availability.} AMF is open-source at \texttt{[GitHub URL]} with 461 tests, pip-installable, and compatible with Obsidian for user-facing transparency. The evaluation harness and benchmark integrations are available separately at \texttt{[Experiments Repo URL]}.

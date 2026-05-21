@@ -1,0 +1,39 @@
+\section{Introduction}
+
+Language model agents are rapidly moving from single-turn assistants to persistent, long-horizon systems that operate over days, weeks, and months. A central challenge in this transition is \textit{memory management}: not merely storing information, but actively deciding what to retain, what to update, what to forget, and when stored knowledge has become stale.
+
+\subsection{The Problem: Memory as Static Store}
+
+The dominant paradigm in agent memory treats persistence as a solved problem---write facts to a vector database, retrieve by similarity when needed. Systems like Mem0 \cite{mem0}, Letta/MemGPT \cite{letta2023}, and basic RAG pipelines adopt this ``append-and-retrieve'' model. While effective for short-lived interactions, this approach fails under three conditions that arise in long-horizon deployment:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Staleness accumulation.} As the user's situation evolves (new job, new city, changed preferences), old memories remain in the retrieval pool, contaminating responses with outdated information. The STALE benchmark \cite{stale2026} shows even frontier models achieve only 55.2\% accuracy on detecting implicit conflicts.
+
+    \item \textbf{Precision degradation at scale.} The BEAM benchmark \cite{beam2026} demonstrates that passive memory systems (Mem0) degrade from 91.6\% to 48.6\% accuracy as corpus grows from 100K to 10M tokens---a 43-point drop with no active management.
+
+    \item \textbf{Lack of user trust.} Research shows users experience ``negative expectancy violations'' upon discovering what chatbots remember, expressing need for ``greater visibility, accessibility, and control'' \cite{grady2026}. Static stores offer no such transparency.
+\end{enumerate}
+
+\subsection{Our Position: Memory as a Managed Lifecycle}
+
+We argue that agent memory should be treated as a \textit{stateful process}, not a passive repository. Drawing on five decades of cognitive science research on human memory, we propose \textbf{Agent Memory Fabric (AMF)}---a framework that:
+
+\begin{itemize}[leftmargin=*]
+    \item Organizes memory into four tiers (episodic, semantic, procedural, working) following established cognitive taxonomies \cite{tulving1972,squire1992,baddeley1974}
+    \item Manages each memory through a discrete lifecycle state machine (Active $\to$ Decided $\to$ Archived $\to$ Expired) with explicit transition rules
+    \item Detects semantic contradictions and \textit{cascading invalidations} across dependent memories
+    \item Enables parameter-driven universality: the same architecture handles volatile personal facts and permanent procedural knowledge
+    \item Provides file-based transparency for user inspection and control
+\end{itemize}
+
+\subsection{Contributions}
+
+This position paper makes three contributions:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{A theoretical grounding} of agent memory lifecycle in cognitive science (Atkinson-Shiffrin, ACT-R, SOAR, Tulving's taxonomy), OS memory management (paging, GC), and knowledge representation (Truth Maintenance Systems).
+
+    \item \textbf{An architectural framework} (AMF) that occupies a genuinely unoccupied position in the landscape---discrete state management with semantic invalidation---validated against 15 existing systems.
+
+    \item \textbf{A composite evaluation protocol} combining STALE (staleness), PersistBench (forgetting), BEAM (scale), and BeliefShift (temporal dynamics) to assess lifecycle management holistically.
+\end{enumerate}

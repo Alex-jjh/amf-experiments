@@ -1,0 +1,42 @@
+\section{Implementation}
+
+AMF is implemented in Python 3.11+ as an installable package (\texttt{pip install agent-memory-fabric}) with 461 tests and zero external infrastructure dependencies beyond SQLite.
+
+\subsection{Storage Architecture}
+
+\textbf{Dual-store design}: Markdown files with YAML frontmatter serve as source of truth (human-readable, git-trackable, Obsidian-compatible). SQLite provides derived indexes (FTS5 for keyword search, optional sqlite-vec for embeddings, graph edges for PPR).
+
+\subsection{Retrieval Pipeline}
+
+Multi-signal scoring combines:
+\begin{itemize}[leftmargin=*]
+    \item BM25 keyword relevance (weight: 0.25)
+    \item Semantic similarity via embeddings (weight: 0.20)
+    \item Graph proximity via Personalized PageRank (weight: 0.15)
+    \item Temporal recency via configurable decay (weight: 0.25)
+    \item Access frequency (weight: 0.15)
+\end{itemize}
+
+\noindent Optional LLM reranker provides second-stage selection from top-20 candidates. Pipeline budget allocation distributes results across memory tiers with token limits.
+
+\subsection{Write Pipeline}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Trigger}: Every 8 turns, on save hint, or after 120s idle (skip if pure chitchat)
+    \item \textbf{Chunking}: Sliding window (turn\_size=12) with past context (past\_turn\_size=4)
+    \item \textbf{Extraction}: LLM-based with gleaning (multi-pass) or rule-based fallback
+    \item \textbf{Consolidation}: Retrieve top-2 similar $\to$ LLM decides Add/Update/Skip
+    \item \textbf{Secret scanning}: 31 regex rules reject API keys/tokens before persistence
+    \item \textbf{Contradiction detection}: Direct + cascade archival of invalidated memories
+\end{enumerate}
+
+\subsection{Key Design Decisions}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{File-based transparency}: Users browse memories in Obsidian/VS Code. Each memory is a \texttt{.md} file with visible state, confidence, tags, and lifecycle metadata.
+    \item \textbf{Async extraction}: Background thread prevents blocking the main conversation loop.
+    \item \textbf{Protected categories}: User-explicit memories and profile facts are never auto-archived.
+    \item \textbf{Bayesian confidence}: Beta distribution priors from provenance (explicit=0.9, inferred=0.3).
+\end{itemize}
+
+\todo{Add architecture diagram (Figure 1)}

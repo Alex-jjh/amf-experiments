@@ -1,0 +1,44 @@
+\section{Roadmap and Open Problems}
+
+\subsection{Near-Term: Completing the Episodic Layer}
+
+\begin{itemize}[leftmargin=*]
+    \item Full STALE benchmark evaluation with cascade reasoning
+    \item Parameter sweep on LoCoMo to find optimal SIR-QA tradeoff
+    \item PersistBench and BeliefShift integration
+    \item STATE-Bench enterprise evaluation
+\end{itemize}
+
+\subsection{Medium-Term: Semantic Memory Layer}
+
+The semantic tier requires fundamentally different lifecycle semantics:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Version management} rather than staleness: documents don't become ``stale,'' they have versions
+    \item \textbf{Bitemporal tracking}: \texttt{valid\_at} (when true in reality) vs \texttt{created\_at} (when recorded)
+    \item \textbf{VersionRAG-style} routing: ``which version is relevant to this query?''
+    \item \textbf{No decay}: semantic knowledge is permanent until explicitly superseded
+\end{itemize}
+
+\subsection{Long-Term: Procedural Memory via Reinforcement}
+
+Procedural memory (skills, workflows) requires:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Outcome-driven lifecycle}: Success strengthens, failure weakens (current: Beta distribution)
+    \item \textbf{Skill composition}: Combine elementary procedures into complex workflows
+    \item \textbf{Transfer}: Skills learned in one domain applied to another
+    \item \textbf{Forgetting as feature}: Procedures that consistently fail should be forgotten (current: ProcedureGC after 3 failures)
+\end{itemize}
+
+\subsection{Open Problems}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Cascade depth control}: How far should invalidation propagate? Current: depth-1 with max 5 targets. Theory (TMS) suggests full dependency closure, but cost is prohibitive.
+
+    \item \textbf{Confidence calibration}: The Beta distribution prior from provenance (explicit=0.9, inferred=0.3) is hand-tuned. Can we learn these priors from data?
+
+    \item \textbf{Multi-agent memory sharing}: When agents share a memory fabric, whose transitions take precedence? (Group distillation, per AgentCore patterns)
+
+    \item \textbf{Memory maintenance cost}: As corpus grows, lifecycle operations (transition checks, contradiction detection) become expensive. At what scale does active management cost more than passive degradation?
+
+    \item \textbf{Evaluation methodology}: No benchmark tests the complete lifecycle end-to-end. Proposing a lifecycle-complete evaluation protocol is itself a contribution.
+\end{enumerate}

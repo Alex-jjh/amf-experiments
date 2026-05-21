@@ -1,0 +1,48 @@
+\section{Positioning in the Landscape}
+
+We survey 15 agent memory systems and position AMF's architectural niche.
+
+\subsection{Capability Comparison}
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+\textbf{System} & \textbf{Staleness} & \textbf{Contradiction} & \textbf{Discrete States} & \textbf{Cascade} & \textbf{Transparency} \\
+\midrule
+Mem0 & None & LLM resolver & No & No & No \\
+Letta/MemGPT & None & Agent judgment & No & No & No \\
+CortexGraph & Continuous decay & None & No & No & No \\
+StageMem & Overflow eviction & None & 3 stages & No & No \\
+AMV-L & Utility scoring & None & Tiers & No & No \\
+Zep/Graphiti & Date-range & Temporal & No$^*$ & No & Dashboard \\
+Claude Code & None & None & No & No & Partial \\
+Quick Desktop & Trim scoring & None & No & No & No \\
+\midrule
+\textbf{AMF (ours)} & \textbf{Decay + semantic} & \textbf{LLM + cascade} & \textbf{4 states} & \textbf{Yes} & \textbf{File-based} \\
+\bottomrule
+\end{tabular}
+\caption{Agent memory system capabilities. $^*$Graphiti marks edges invalid but does not filter from retrieval by default.}
+\label{tab:landscape}
+\end{table}
+
+\subsection{Architectural Niche}
+
+AMF occupies a unique position along two axes:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Lifecycle granularity}: Discrete named states (vs. continuous scores or binary present/absent)
+    \item \textbf{Invalidation awareness}: Semantic contradiction + cascade (vs. time-only or none)
+\end{itemize}
+
+No existing system combines both. CortexGraph has decay but no semantics. Zep has temporal invalidation but no discrete states. StageMem has stages but only overflow-triggered transitions. AMF is the first to combine discrete lifecycle states with LLM-driven semantic invalidation and cascade reasoning.
+
+\subsection{What Each Competitor Lacks}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Mem0}: No staleness mechanism. Passive extraction + hash dedup. Reports 92.5\% on LoCoMo but independent evaluation shows 49.0\% on LongMemEval.
+    \item \textbf{Letta}: Depends entirely on model judgment for memory decisions. Tool-execution success rates degrade 14pp over 72-hour windows.
+    \item \textbf{CortexGraph}: Continuous decay cannot distinguish ``deliberately archived'' from ``naturally forgotten.'' No published benchmarks.
+    \item \textbf{StageMem}: Only evicts on capacity overflow. A contradicted memory stays active indefinitely if capacity permits.
+    \item \textbf{Zep/Graphiti}: Closest competitor. Has temporal invalidation but requires Neo4j infrastructure and lacks Decided/Expired states for parameter-driven universality.
+\end{itemize}

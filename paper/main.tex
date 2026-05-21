@@ -1,0 +1,45 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+% Draft annotations
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\cite}[1]{\textcolor{blue}{[#1]}}
+
+\title{Agent Memory Fabric: A Lifecycle-Managed Framework\\for Multi-Tier Agent Memory}
+
+\author{
+  Alex Jiang \\
+  \texttt{alexjiang@example.com}
+}
+
+\date{\today \\ \textit{Draft — Position Paper}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language model agents increasingly rely on persistent memory to maintain coherence across extended interactions, yet existing systems treat memory as either a static store (write once, retrieve later) or apply uniform continuous decay without semantic awareness. We propose \textbf{Agent Memory Fabric (AMF)}, a lifecycle-managed memory framework grounded in established cognitive science models. AMF introduces a discrete four-state lifecycle (Active $\to$ Decided $\to$ Archived $\to$ Expired) that separates deliberate archival from natural forgetting, enables contradiction-driven state transitions with cascade reasoning, and unifies four memory tiers---episodic, semantic, procedural, and working---under a single architecture with parameter-driven differentiation. We position AMF against 15 existing systems, identify an unoccupied architectural niche at the intersection of discrete state management and semantic invalidation, and propose a composite evaluation protocol spanning staleness detection, temporal reasoning, and scale-robust retrieval. Our implementation is open-source with 461 tests and production-ready deployment via pip.
+\end{abstract}
+
+\input{sections/introduction}
+\input{sections/theoretical_foundations}
+\input{sections/framework}
+\input{sections/landscape}
+\input{sections/implementation}
+\input{sections/evaluation}
+\input{sections/roadmap}
+\input{sections/conclusion}
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
