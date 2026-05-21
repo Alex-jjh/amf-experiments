@@ -46,28 +46,30 @@ class AMFStaleAdapter:
             for session in sessions:
                 if not isinstance(session, list):
                     continue
+
+                # Ingest ALL turns (both user and assistant carry facts)
+                session_new_content: list[str] = []
                 for turn in session:
                     if not isinstance(turn, dict):
                         continue
                     content = turn.get("content", "")
-                    role = turn.get("role", "")
                     if not content or len(content.split()) < 5:
                         continue
+                    try:
+                        engine.write(content=content, skip_secret_scan=True)
+                        session_new_content.append(content)
+                    except Exception:
+                        continue
 
-                    # Write user turns as memories
-                    if role == "user":
-                        try:
-                            engine.write(content=content, skip_secret_scan=True)
-                        except Exception:
-                            continue
-
-                        # Run contradiction detection with cascade
-                        try:
-                            engine.detect_and_archive_contradictions(
-                                content, self.provider, enable_cascade=self.enable_cascade,
-                            )
-                        except Exception:
-                            continue
+                # Run contradiction detection ONCE per session (not per turn)
+                if session_new_content:
+                    combined = " ".join(session_new_content[-3:])  # last 3 turns as context
+                    try:
+                        engine.detect_and_archive_contradictions(
+                            combined, self.provider, enable_cascade=self.enable_cascade,
+                        )
+                    except Exception:
+                        continue
 
             # Answer 3 probing queries
             probing = sample.get("probing_queries", {})
