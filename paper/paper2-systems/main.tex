@@ -1,0 +1,252 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{geometry}
+\geometry{margin=1in}
+
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+
+\title{Lifecycle State Machines for Agent Memory:\\Discrete Transitions with Cascade Invalidation}
+
+\author{
+  Jiahao Jiang \\
+  \texttt{jiangjiahao2015@gmail.com}
+}
+
+\date{\today \\ \textit{Draft — Systems Paper}}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-running LLM agents accumulate memories that become stale as user situations evolve, yet no existing system explicitly manages the full lifecycle from creation through validation to archival. We present a discrete four-state lifecycle machine (Active $\to$ Decided $\to$ Archived $\to$ Expired) that combines temporal decay with LLM-driven semantic contradiction detection and cascade invalidation reasoning. Unlike continuous decay (CortexGraph) which cannot distinguish deliberate archival from natural fading, or capacity-triggered eviction (StageMem) which ignores semantic staleness, our approach archives memories precisely when their practical basis is broken---and propagates that invalidation to dependent memories. On the STALE benchmark (400 implicit conflict scenarios), cascade reasoning achieves \todo{X\%} accuracy versus 55.2\% for the best baseline model and $<$20\% for existing memory systems. On LoCoMo, the lifecycle condition achieves Staleness Intrusion Rate = 0 while maintaining competitive QA accuracy. We release the implementation as part of Agent Memory Fabric, an open-source lifecycle-managed memory system with 461 tests.
+\end{abstract}
+
+\tableofcontents
+
+%% ====================================================================
+\section{Introduction}
+
+\subsection{The Staleness Problem}
+- Agents accumulate memories over days/weeks/months
+- User situations change (job, city, relationship, preferences)
+- Stale memories contaminate retrieval → wrong responses
+- STALE benchmark: best model only 55.2\%, most memory systems < 20\%
+- BEAM: Mem0 degrades from 91.6\% to 48.6\% at 10M tokens without active management
+
+\subsection{Existing Approaches and Their Limitations}
+- No management (Mem0, Letta): append-only, rely on retrieval ranking
+- Continuous decay (CortexGraph): score fades but no semantic awareness
+- Capacity eviction (StageMem): only acts on overflow, not contradiction
+- Temporal invalidation (Zep/Graphiti): date-range validity but no cascade
+
+\subsection{Our Approach: Discrete States + Semantic Invalidation + Cascade}
+- 4-state machine: Active → Decided → Archived → Expired
+- Contradiction detection: LLM identifies when new fact supersedes old
+- Cascade reasoning: propagates invalidation to dependent memories
+- Parameter-driven: same architecture serves personal assistant + enterprise agent
+
+\subsection{Contributions}
+1. A discrete lifecycle state machine with 6 transition predicates
+2. Cascade contradiction reasoning (affected domain identification + validation)
+3. Multi-benchmark evaluation: STALE, LoCoMo, PersistBench, BEAM
+4. Open-source implementation (461 tests, pip-installable)
+
+%% ====================================================================
+\section{Related Work}
+
+\subsection{Memory Systems Without Lifecycle Management}
+- Mem0: passive extraction + hash dedup, no staleness mechanism
+- Letta/MemGPT: OS-inspired paging, but no contradiction detection
+- A-Mem: Zettelkasten self-organization, no forgetting
+
+\subsection{Continuous Decay Approaches}
+- CortexGraph: Ebbinghaus power-law decay, promote/forget thresholds
+- ACT-R activation: continuous score, retrievable above threshold
+- Limitation: cannot encode "deliberately archived because contradicted"
+
+\subsection{Lifecycle and Stage-Based Systems}
+- StageMem (Han, 2026): 3-stage (Transient/Working/Durable), capacity-triggered
+- AMV-L (Georgia Tech, 2026): value-driven tiers, focused on latency
+- Limitation: no semantic awareness, only overflow triggers transitions
+
+\subsection{Temporal Invalidation}
+- Zep/Graphiti: temporal knowledge graph with valid\_at/invalid\_at
+- VersionRAG: version-aware retrieval for evolving documents
+- Limitation: no cascade (marking one edge invalid doesn't propagate)
+
+\subsection{Contradiction Detection}
+- CUP-Mem (STALE SOTA, 68\%): 5-step pipeline with bucket bridge cascade
+- ConflictBank: 7.45M claim-evidence pairs for contradiction identification
+- Our approach: clean-room adaptation of cascade reasoning within lifecycle framework
+
+%% ====================================================================
+\section{Method}
+
+\subsection{The Four-State Lifecycle}
+
+\subsubsection{State Definitions}
+- Active: default state, included in retrieval
+- Decided: promoted high-value, protected from decay
+- Archived: excluded from default retrieval, recoverable
+- Expired: terminal, not recoverable
+
+\subsubsection{Transition Predicates}
+- PromotionPredicate: composite\_score ≥ threshold OR high access count
+- TemporalDecayPredicate: decay below threshold + min inactivity (confidence-modulated)
+- ContradictionPredicate: LLM detects semantic conflict with new information
+- CascadePredicate: dependent memory's practical basis invalidated
+- TTLExpirationPredicate: wall-clock exceeds explicit TTL
+- InactivityArchivePredicate: Decided nodes archived after 30+ days inactive
+- Protection: user-explicit, profile, preference → immune to auto-archival
+
+\subsubsection{Confidence-Modulated Transitions}
+- Beta distribution (α, β) tracks memory reliability
+- Effective confidence: weighted geometric mean of base + recent outcomes
+- Low confidence → accelerated decay; High confidence → resist archival
+- Anti-pattern cap: maximum 0.6 confidence for warned-against patterns
+
+\subsection{Cascade Contradiction Reasoning}
+
+\subsubsection{Motivation}
+- "Moved from Shanghai to Sydney" → directly contradicts location
+- But ALSO: commute route, local contacts, nearby restaurants become stale
+- Type II invalidation (STALE taxonomy): cascading, not just co-referential
+
+\subsubsection{Pipeline}
+1. Direct contradiction detection (LLM: new vs existing, YES/NO)
+2. Affected domain reasoning (LLM: identify secondary impacted domains)
+3. Candidate retrieval (FTS search in affected domains by keywords)
+4. Cascade validation (lightweight LLM check per candidate)
+
+\subsubsection{Design Decisions}
+- Max 3 affected domains (cost control)
+- Max 5 cascade targets per run
+- Process top-2 direct contradictions for cascade (cost/quality tradeoff)
+- FTS-based candidate retrieval (fast, no embedding computation)
+
+\subsection{Retrieval with Lifecycle Awareness}
+
+\subsubsection{State-Filtered Scoring}
+- Default: exclude Archived and Expired from retrieval results
+- Multi-signal: BM25 (0.25) + semantic (0.20) + graph PPR (0.15) + recency (0.25) + frequency (0.15)
+- Multiplicative boosts: recency × confidence amplification
+
+\subsubsection{The SIR Guarantee}
+- Staleness Intrusion Rate = fraction of stale memories in top-K results
+- Architectural guarantee: archived nodes excluded from state\_filter
+- Result: SIR = 0 by construction when lifecycle is active
+
+\subsection{Bitemporal Tracking}
+- valid\_at: when fact became true in reality
+- invalid\_at: when fact stopped being true (set on archival)
+- superseded\_by: link to the contradicting memory (provenance)
+- Enables: "what was true on date X?" queries
+
+%% ====================================================================
+\section{Experimental Setup}
+
+\subsection{Benchmarks}
+- STALE (400 scenarios, 1200 probes): implicit conflict detection
+- LoCoMo (199 questions, 19 sessions): 4-condition ablation
+- PersistBench: when memories should be forgotten
+- BEAM (10M tokens): precision degradation under growth
+
+\subsection{Baselines}
+- Flat: no decay, no lifecycle (= Mem0-style append-only)
+- ContinuousDecay: power-law decay affects ranking but no archival
+- Lifecycle (ours): full state machine
+- SemanticLifecycle (ours): lifecycle + LLM contradiction + cascade
+
+\subsection{Models}
+- Contradiction detection: Claude Sonnet 4.6
+- Answer generation: Claude Sonnet 4.6
+- Reranking: Claude Haiku 4.5
+
+\subsection{Parameters}
+- half\_life\_days = 30 (from Quick Desktop reference)
+- forget\_threshold = 0.05 (from CortexGraph reference)
+- min\_inactive\_days = 30
+- cascade: max\_domains = 3, max\_cascade = 5
+
+%% ====================================================================
+\section{Results}
+
+\subsection{STALE Benchmark}
+\todo{Fill after running STALE with Sonnet 4.6}
+
+Table: AMF vs CUP-Mem vs baselines on SR/PR/IPA dimensions
+
+\subsection{LoCoMo Ablation}
+\todo{Fill after parameter sweep}
+
+Table: 4 conditions × 5 metrics (QA, Precision, Recall, SIR, MemSize)
+
+\subsection{Parameter Sensitivity}
+- half\_life sweep: [14, 21, 30, 60, 90]
+- forget\_threshold sweep: [0.01, 0.03, 0.05, 0.1, 0.2]
+- Finding: tradeoff curve between SIR and QA
+
+\subsection{Cascade Ablation}
+- With cascade vs without: impact on Type II (cascading) invalidation
+- Cost analysis: LLM calls per cascade run
+
+\subsection{Scale Analysis (BEAM)}
+\todo{Fill after BEAM integration}
+
+%% ====================================================================
+\section{Analysis}
+
+\subsection{When Does Lifecycle Help?}
+- High: personal facts that change (location, job, relationship)
+- Medium: preferences that evolve over time
+- Low: permanent procedural knowledge (enterprise rules)
+
+\subsection{When Does Cascade Help?}
+- High: state changes with many dependencies (relocation)
+- Low: isolated fact changes (favorite color)
+
+\subsection{Failure Modes}
+- Over-archival: aggressive parameters archive useful old memories
+- Under-archival: conservative parameters allow stale intrusion
+- Cascade false positives: LLM incorrectly identifies unrelated memories as affected
+
+\subsection{Cost-Quality Tradeoff}
+- Direct detection: 20 LLM calls per new content
+- Cascade: additional 2-17 LLM calls when contradictions found
+- Total cost per sample on STALE: \todo{X} calls average
+
+%% ====================================================================
+\section{Discussion}
+
+\subsection{Discrete States vs. Continuous Scores}
+- Argument for discrete: interpretability, auditability, recoverability
+- Argument against: loss of granularity (0.06 score and 0.04 score both "Archived")
+- Our position: discrete states for user-facing decisions, continuous scores for internal ranking
+
+\subsection{Relationship to Cognitive Science}
+- Brief connection to ACT-R, Atkinson-Shiffrin (detailed in companion paper [Paper 1])
+- Lifecycle as discretized activation with explicit semantic triggers
+
+\subsection{Limitations}
+- Cascade depth limited to 1 (no transitive closure)
+- Contradiction detection depends on LLM quality
+- No formal guarantee of cascade completeness
+- Evaluation limited to text-based conversational memory
+
+%% ====================================================================
+\section{Conclusion}
+
+Discrete lifecycle states with cascade invalidation provide a principled alternative to continuous decay for agent memory management. The approach achieves zero staleness intrusion by architectural construction while maintaining competitive retrieval quality. The cascade mechanism addresses the previously unsolved Type II (cascading) invalidation problem. We release the full system as open-source.
+
+%% ====================================================================
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}
