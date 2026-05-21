@@ -20,31 +20,37 @@ pip install -e "."
 ```bash
 cd ~/workspace/agent-memory-project/amf-experiments/
 source .venv/bin/activate
-python -m benchmarks.run_experiment --synthetic --provider mock
+python -m benchmarks.run_experiment --synthetic --provider mock --output runs/smoke-test
 ```
 
 ### LoCoMo single entry (with Bedrock, ~30 min)
 ```bash
 cd ~/workspace/agent-memory-project/amf-experiments/
 source .venv/bin/activate
+RUN_DIR=runs/$(date +%Y-%m-%d_%H%M)_locomo-1entry
+mkdir -p $RUN_DIR
 python -m benchmarks.run_experiment \
   --data benchmarks/data/locomo-raw/data/locomo10.json \
   --max-entries 1 \
   --provider bedrock \
-  2>&1 | tee experiment_output.log
+  --output $RUN_DIR \
+  2>&1 | tee $RUN_DIR/experiment.log
 ```
 
 ### Full 10-entry run (~5 hours)
 ```bash
 cd ~/workspace/agent-memory-project/amf-experiments/
 source .venv/bin/activate
+RUN_DIR=runs/$(date +%Y-%m-%d_%H%M)_locomo-full
+mkdir -p $RUN_DIR
 python -m benchmarks.run_experiment \
   --data benchmarks/data/locomo-raw/data/locomo10.json \
   --provider bedrock \
-  2>&1 | tee experiment_output.log
+  --output $RUN_DIR \
+  2>&1 | tee $RUN_DIR/experiment.log
 ```
 
-Results default to `results/` in this repo. Copy to `runs/YYYY-MM-DD_description/` for permanent record.
+Results go directly to `runs/` — each run is self-contained with results JSON + log.
 
 ## Four Conditions
 
