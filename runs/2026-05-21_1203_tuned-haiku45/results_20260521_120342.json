@@ -1,0 +1,190 @@
+{
+  "flat": {
+    "condition": "flat",
+    "num_queries": 199,
+    "precision@5": 0.0935,
+    "recall@5": 0.4384,
+    "staleness_intrusion_rate": 0.0533,
+    "qa_accuracy": 0.196,
+    "token_efficiency": 0.1396,
+    "memory_size": 419,
+    "per_category": {
+      "temporal": {
+        "precision@5": 0.1297,
+        "recall@5": 0.6486,
+        "sir": 0.0649,
+        "qa_accuracy": 0.0,
+        "count": 37
+      },
+      "open_ended": {
+        "precision@5": 0.0462,
+        "recall@5": 0.1538,
+        "sir": 0.0769,
+        "qa_accuracy": 0.0,
+        "count": 13
+      },
+      "single_hop": {
+        "precision@5": 0.0375,
+        "recall@5": 0.0703,
+        "sir": 0.0938,
+        "qa_accuracy": 0.0312,
+        "count": 32
+      },
+      "multi_hop": {
+        "precision@5": 0.0943,
+        "recall@5": 0.4643,
+        "sir": 0.0371,
+        "qa_accuracy": 0.3,
+        "count": 70
+      },
+      "knowledge_update": {
+        "precision@5": 0.1149,
+        "recall@5": 0.5638,
+        "sir": 0.034,
+        "qa_accuracy": 0.3617,
+        "count": 47
+      }
+    }
+  },
+  "continuous_decay": {
+    "condition": "continuous_decay",
+    "num_queries": 199,
+    "precision@5": 0.0965,
+    "recall@5": 0.4535,
+    "staleness_intrusion_rate": 0.0442,
+    "qa_accuracy": 0.206,
+    "token_efficiency": 0.142,
+    "memory_size": 419,
+    "per_category": {
+      "temporal": {
+        "precision@5": 0.1351,
+        "recall@5": 0.6757,
+        "sir": 0.0486,
+        "qa_accuracy": 0.0,
+        "count": 37
+      },
+      "open_ended": {
+        "precision@5": 0.0462,
+        "recall@5": 0.1538,
+        "sir": 0.0615,
+        "qa_accuracy": 0.0,
+        "count": 13
+      },
+      "single_hop": {
+        "precision@5": 0.0375,
+        "recall@5": 0.0703,
+        "sir": 0.0625,
+        "qa_accuracy": 0.0312,
+        "count": 32
+      },
+      "multi_hop": {
+        "precision@5": 0.0971,
+        "recall@5": 0.4786,
+        "sir": 0.0371,
+        "qa_accuracy": 0.3143,
+        "count": 70
+      },
+      "knowledge_update": {
+        "precision@5": 0.1191,
+        "recall@5": 0.5851,
+        "sir": 0.034,
+        "qa_accuracy": 0.383,
+        "count": 47
+      }
+    }
+  },
+  "lifecycle": {
+    "condition": "lifecycle",
+    "num_queries": 199,
+    "precision@5": 0.0844,
+    "recall@5": 0.3982,
+    "staleness_intrusion_rate": 0.0141,
+    "qa_accuracy": 0.1608,
+    "token_efficiency": 0.1119,
+    "memory_size": 419,
+    "per_category": {
+      "temporal": {
+        "precision@5": 0.1135,
+        "recall@5": 0.5676,
+        "sir": 0.027,
+        "qa_accuracy": 0.0,
+        "count": 37
+      },
+      "open_ended": {
+        "precision@5": 0.0462,
+        "recall@5": 0.1154,
+        "sir": 0.0154,
+        "qa_accuracy": 0.0,
+        "count": 13
+      },
+      "single_hop": {
+        "precision@5": 0.0312,
+        "recall@5": 0.0859,
+        "sir": 0.0,
+        "qa_accuracy": 0.0625,
+        "count": 32
+      },
+      "multi_hop": {
+        "precision@5": 0.0914,
+        "recall@5": 0.45,
+        "sir": 0.0143,
+        "qa_accuracy": 0.2571,
+        "count": 70
+      },
+      "knowledge_update": {
+        "precision@5": 0.0979,
+        "recall@5": 0.4787,
+        "sir": 0.0128,
+        "qa_accuracy": 0.2553,
+        "count": 47
+      }
+    }
+  },
+  "semantic_lifecycle": {
+    "condition": "semantic_lifecycle",
+    "num_queries": 199,
+    "precision@5": 0.0844,
+    "recall@5": 0.3982,
+    "staleness_intrusion_rate": 0.0141,
+    "qa_accuracy": 0.1608,
+    "token_efficiency": 0.1119,
+    "memory_size": 419,
+    "per_category": {
+      "temporal": {
+        "precision@5": 0.1135,
+        "recall@5": 0.5676,
+        "sir": 0.027,
+        "qa_accuracy": 0.0,
+        "count": 37
+      },
+      "open_ended": {
+        "precision@5": 0.0462,
+        "recall@5": 0.1154,
+        "sir": 0.0154,
+        "qa_accuracy": 0.0,
+        "count": 13
+      },
+      "single_hop": {
+        "precision@5": 0.0312,
+        "recall@5": 0.0859,
+        "sir": 0.0,
+        "qa_accuracy": 0.0625,
+        "count": 32
+      },
+      "multi_hop": {
+        "precision@5": 0.0914,
+        "recall@5": 0.45,
+        "sir": 0.0143,
+        "qa_accuracy": 0.2571,
+        "count": 70
+      },
+      "knowledge_update": {
+        "precision@5": 0.0979,
+        "recall@5": 0.4787,
+        "sir": 0.0128,
+        "qa_accuracy": 0.2553,
+        "count": 47
+      }
+    }
+  }
+}

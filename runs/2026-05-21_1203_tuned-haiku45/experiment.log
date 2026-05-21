@@ -1,0 +1,74 @@
+Loading data from benchmarks/data/locomo-raw/data/locomo10.json...
+Sessions: 19, Questions: 199
+LLM Provider: Bedrock (anthropic.claude-haiku-4-5-20251001-v1:0)
+
+============================================================
+Running condition: flat
+============================================================
+  Ingesting: 1/19 sessions, 18 nodes  Ingesting: 2/19 sessions, 35 nodes  Ingesting: 3/19 sessions, 58 nodes  Ingesting: 4/19 sessions, 76 nodes  Ingesting: 5/19 sessions, 92 nodes  Ingesting: 6/19 sessions, 108 nodes  Ingesting: 7/19 sessions, 135 nodes  Ingesting: 8/19 sessions, 174 nodes  Ingesting: 9/19 sessions, 191 nodes  Ingesting: 10/19 sessions, 215 nodes  Ingesting: 11/19 sessions, 232 nodes  Ingesting: 12/19 sessions, 253 nodes  Ingesting: 13/19 sessions, 271 nodes  Ingesting: 14/19 sessions, 306 nodes  Ingesting: 15/19 sessions, 334 nodes  Ingesting: 16/19 sessions, 354 nodes  Ingesting: 17/19 sessions, 380 nodes  Ingesting: 18/19 sessions, 404 nodes  Ingesting: 19/19 sessions, 419 nodes
+  Evaluating: 10/199 questions  Evaluating: 20/199 questions  Evaluating: 30/199 questions  Evaluating: 40/199 questions  Evaluating: 50/199 questions  Evaluating: 60/199 questions  Evaluating: 70/199 questions  Evaluating: 80/199 questions  Evaluating: 90/199 questions  Evaluating: 100/199 questions  Evaluating: 110/199 questions  Evaluating: 120/199 questions  Evaluating: 130/199 questions  Evaluating: 140/199 questions  Evaluating: 150/199 questions  Evaluating: 160/199 questions  Evaluating: 170/199 questions  Evaluating: 180/199 questions  Evaluating: 190/199 questions  Evaluating: 199/199 questions
+  Completed in 2.6s
+  Precision@5: 0.0935
+  SIR: 0.0533
+  QA Accuracy: 0.1960
+  Memory Size: 419
+
+============================================================
+Running condition: continuous_decay
+============================================================
+  Ingesting: 1/19 sessions, 18 nodes  Ingesting: 2/19 sessions, 35 nodes  Ingesting: 3/19 sessions, 58 nodes  Ingesting: 4/19 sessions, 76 nodes  Ingesting: 5/19 sessions, 92 nodes  Ingesting: 6/19 sessions, 108 nodes  Ingesting: 7/19 sessions, 135 nodes  Ingesting: 8/19 sessions, 174 nodes  Ingesting: 9/19 sessions, 191 nodes  Ingesting: 10/19 sessions, 215 nodes  Ingesting: 11/19 sessions, 232 nodes  Ingesting: 12/19 sessions, 253 nodes  Ingesting: 13/19 sessions, 271 nodes  Ingesting: 14/19 sessions, 306 nodes  Ingesting: 15/19 sessions, 334 nodes  Ingesting: 16/19 sessions, 354 nodes  Ingesting: 17/19 sessions, 380 nodes  Ingesting: 18/19 sessions, 404 nodes  Ingesting: 19/19 sessions, 419 nodes
+  Evaluating: 10/199 questions  Evaluating: 20/199 questions  Evaluating: 30/199 questions  Evaluating: 40/199 questions  Evaluating: 50/199 questions  Evaluating: 60/199 questions  Evaluating: 70/199 questions  Evaluating: 80/199 questions  Evaluating: 90/199 questions  Evaluating: 100/199 questions  Evaluating: 110/199 questions  Evaluating: 120/199 questions  Evaluating: 130/199 questions  Evaluating: 140/199 questions  Evaluating: 150/199 questions  Evaluating: 160/199 questions  Evaluating: 170/199 questions  Evaluating: 180/199 questions  Evaluating: 190/199 questions  Evaluating: 199/199 questions
+  Completed in 2.4s
+  Precision@5: 0.0965
+  SIR: 0.0442
+  QA Accuracy: 0.2060
+  Memory Size: 419
+
+============================================================
+Running condition: lifecycle
+============================================================
+  Ingesting: 1/19 sessions, 18 nodes  Ingesting: 2/19 sessions, 35 nodes  Ingesting: 3/19 sessions, 58 nodes  Ingesting: 4/19 sessions, 76 nodes  Ingesting: 5/19 sessions, 92 nodes  Ingesting: 6/19 sessions, 108 nodes  Ingesting: 7/19 sessions, 135 nodes  Ingesting: 8/19 sessions, 174 nodes  Ingesting: 9/19 sessions, 191 nodes  Ingesting: 10/19 sessions, 215 nodes  Ingesting: 11/19 sessions, 232 nodes  Ingesting: 12/19 sessions, 253 nodes  Ingesting: 13/19 sessions, 271 nodes  Ingesting: 14/19 sessions, 306 nodes  Ingesting: 15/19 sessions, 334 nodes  Ingesting: 16/19 sessions, 354 nodes  Ingesting: 17/19 sessions, 380 nodes  Ingesting: 18/19 sessions, 404 nodes  Ingesting: 19/19 sessions, 419 nodes
+  Evaluating: 10/199 questions  Evaluating: 20/199 questions  Evaluating: 30/199 questions  Evaluating: 40/199 questions  Evaluating: 50/199 questions  Evaluating: 60/199 questions  Evaluating: 70/199 questions  Evaluating: 80/199 questions  Evaluating: 90/199 questions  Evaluating: 100/199 questions  Evaluating: 110/199 questions  Evaluating: 120/199 questions  Evaluating: 130/199 questions  Evaluating: 140/199 questions  Evaluating: 150/199 questions  Evaluating: 160/199 questions  Evaluating: 170/199 questions  Evaluating: 180/199 questions  Evaluating: 190/199 questions  Evaluating: 199/199 questions
+  Completed in 3.7s
+  Precision@5: 0.0844
+  SIR: 0.0141
+  QA Accuracy: 0.1608
+  Memory Size: 419
+
+============================================================
+Running condition: semantic_lifecycle
+============================================================
+  Ingesting: 1/19 sessions, 18 nodes  Ingesting: 2/19 sessions, 35 nodes  Ingesting: 3/19 sessions, 58 nodes  Ingesting: 4/19 sessions, 76 nodes  Ingesting: 5/19 sessions, 92 nodes  Ingesting: 6/19 sessions, 108 nodes  Ingesting: 7/19 sessions, 135 nodes  Ingesting: 8/19 sessions, 174 nodes  Ingesting: 9/19 sessions, 191 nodes  Ingesting: 10/19 sessions, 215 nodes  Ingesting: 11/19 sessions, 232 nodes  Ingesting: 12/19 sessions, 253 nodes  Ingesting: 13/19 sessions, 271 nodes  Ingesting: 14/19 sessions, 306 nodes  Ingesting: 15/19 sessions, 334 nodes  Ingesting: 16/19 sessions, 354 nodes  Ingesting: 17/19 sessions, 380 nodes  Ingesting: 18/19 sessions, 404 nodes  Ingesting: 19/19 sessions, 419 nodes
+  Evaluating: 10/199 questions  Evaluating: 20/199 questions  Evaluating: 30/199 questions  Evaluating: 40/199 questions  Evaluating: 50/199 questions  Evaluating: 60/199 questions  Evaluating: 70/199 questions  Evaluating: 80/199 questions  Evaluating: 90/199 questions  Evaluating: 100/199 questions  Evaluating: 110/199 questions  Evaluating: 120/199 questions  Evaluating: 130/199 questions  Evaluating: 140/199 questions  Evaluating: 150/199 questions  Evaluating: 160/199 questions  Evaluating: 170/199 questions  Evaluating: 180/199 questions  Evaluating: 190/199 questions  Evaluating: 199/199 questions
+  Completed in 2502.5s
+  Precision@5: 0.0844
+  SIR: 0.0141
+  QA Accuracy: 0.1608
+  Memory Size: 419
+
+Results saved to: results/results_20260521_120342.json
+
+============================================================================
+COMPARISON TABLE (Overall)
+============================================================================
+Metric                    Flat          Decay         Lifecycle     Semantic     
+-----------------------------------------------------------------------------
+qa_accuracy               0.196         0.206         0.1608        0.1608       
+memory_size               419           419           419           419          
+staleness_intrusion_rate  0.0533        0.0442        0.0141        0.0141       
+precision@5               0.0935        0.0965        0.0844        0.0844       
+
+============================================================================
+PER-CATEGORY QA ACCURACY
+============================================================================
+Category                  Flat          Decay         Lifecycle     Semantic     
+-----------------------------------------------------------------------------
+knowledge_update          0.3617 (n=47)   0.383 (n=47)   0.2553 (n=47)   0.2553 (n=47)  
+multi_hop                 0.3 (n=70)   0.3143 (n=70)   0.2571 (n=70)   0.2571 (n=70)  
+open_ended                0.0 (n=13)   0.0 (n=13)   0.0 (n=13)   0.0 (n=13)  
+single_hop                0.0312 (n=32)   0.0312 (n=32)   0.0625 (n=32)   0.0625 (n=32)  
+temporal                  0.0 (n=37)   0.0 (n=37)   0.0 (n=37)   0.0 (n=37)  
+
+============================================================================
+MEMORY STATE DISTRIBUTION
+============================================================================
