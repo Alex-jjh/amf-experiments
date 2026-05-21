@@ -1,0 +1,23 @@
+[project]
+name = "amf-experiments"
+version = "0.1.0"
+description = "Experiment harness for Agent Memory Fabric — Paper 1 ablation studies"
+requires-python = ">=3.11"
+dependencies = [
+    "agent-memory-fabric",
+    "boto3>=1.43.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.4",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.backends._legacy:_Backend"
