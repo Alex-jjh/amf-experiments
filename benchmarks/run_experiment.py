@@ -258,7 +258,7 @@ def main():
     parser = argparse.ArgumentParser(description="Run Paper 1 benchmark experiments")
     parser.add_argument("--synthetic", action="store_true", help="Use synthetic test data")
     parser.add_argument("--data", type=Path, help="Path to LoCoMo JSON file")
-    parser.add_argument("--output", type=Path, default=Path("benchmarks/results"), help="Output directory")
+    parser.add_argument("--output", type=Path, default=Path("results"), help="Output directory")
     parser.add_argument("--top-k", type=int, default=5, help="Number of memories to retrieve")
     parser.add_argument("--sessions", type=int, default=5, help="Number of sessions (synthetic mode)")
     parser.add_argument("--questions", type=int, default=10, help="Number of questions (synthetic mode)")
