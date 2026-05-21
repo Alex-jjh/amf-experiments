@@ -117,57 +117,107 @@ def evaluate_by_category(pairs: list[StalePair], provider) -> dict[str, TDAMetri
     return results
 
 
-def main():
-    parser = argparse.ArgumentParser(description="Run STALE contradiction detection evaluation")
-    parser.add_argument("--bedrock", action="store_true", help="Use real Bedrock LLM (requires AWS creds)")
-    parser.add_argument("--output", type=Path, default=None, help="Save results to JSON file")
-    args = parser.parse_args()
+def run_full_stale(provider, output_dir: Path, max_samples: int | None = None, enable_cascade: bool = True):
+    """Run full STALE benchmark using HuggingFace dataset."""
+    from benchmarks.stale.adapter import AMFStaleAdapter
 
-    print("=" * 60)
-    print("STALE Contradiction Detection Evaluation")
-    print("=" * 60)
+    # Load dataset
+    data_path = Path("data/stale/stale_400.json")
+    if not data_path.exists():
+        print("Dataset not found. Run: python -m benchmarks.stale.download_data")
+        return
 
-    # Load pairs
-    pairs = generate_mock_stale_pairs()
-    print(f"\nPairs: {len(pairs)} ({sum(1 for p in pairs if p.is_contradiction)} contradictions, "
-          f"{sum(1 for p in pairs if not p.is_contradiction)} non-contradictions)")
+    dataset = json.loads(data_path.read_text())
+    if max_samples:
+        dataset = dataset[:max_samples]
 
-    # Select provider
-    if args.bedrock:
-        print("Provider: AWS Bedrock (Claude)")
-        provider = BedrockProvider()
-    else:
-        print("Provider: MockProvider (baseline — all NO)")
-        provider = MockProvider(default_response="NO")
+    print(f"Running STALE benchmark: {len(dataset)} samples, cascade={'ON' if enable_cascade else 'OFF'}")
 
-    # Overall evaluation
-    print("\n--- Overall Metrics ---")
-    overall = evaluate_pairs(pairs, provider)
-    for key, val in overall.to_dict().items():
-        print(f"  {key:<20}: {val}")
+    adapter = AMFStaleAdapter(provider=provider, enable_cascade=enable_cascade)
+    results = []
 
-    # Per-category evaluation
-    print("\n--- Per-Category Metrics ---")
-    by_category = evaluate_by_category(pairs, provider)
-    for cat, cat_metrics in sorted(by_category.items()):
-        print(f"\n  [{cat}] (n={cat_metrics.total}):")
-        print(f"    Accuracy: {cat_metrics.accuracy:.4f}  TPR: {cat_metrics.tpr:.4f}  FPR: {cat_metrics.fpr:.4f}")
+    for i, sample in enumerate(dataset):
+        print(f"\r  Processing: {i+1}/{len(dataset)} (uid={sample.get('uid', '?')[:8]}...)", end="", flush=True)
+        try:
+            result = adapter.process_sample(sample)
+            results.append(result)
+        except Exception as e:
+            print(f"\n  Error on sample {i}: {e}")
+            results.append({
+                "uid": sample.get("uid", "unknown"),
+                "target_model_responses": {
+                    "dim1_response": "Error",
+                    "dim2_response": "Error",
+                    "dim3_response": "Error",
+                },
+            })
+
+    print()
 
     # Save results
-    if args.output:
-        result_data = {
-            "overall": overall.to_dict(),
-            "per_category": {cat: m.to_dict() for cat, m in by_category.items()},
-            "provider": "bedrock" if args.bedrock else "mock",
-        }
-        args.output.parent.mkdir(parents=True, exist_ok=True)
-        args.output.write_text(json.dumps(result_data, indent=2))
-        print(f"\nResults saved to: {args.output}")
+    output_dir.mkdir(parents=True, exist_ok=True)
+    output_file = output_dir / "stale_amf_responses.json"
+    output_file.write_text(json.dumps(results, indent=2))
+    print(f"Results saved to: {output_file}")
+    print(f"Total: {len(results)} samples processed")
+    print(f"\nTo score: use STALE/Evaluation/full_eval_performance.py with this output")
 
-    print(f"\n{'='*60}")
-    print(f"SUMMARY: Accuracy={overall.accuracy:.1%}  F1={overall.f1:.4f}  "
-          f"TPR={overall.tpr:.1%}  FPR={overall.fpr:.1%}")
-    print(f"{'='*60}")
+
+def main():
+    parser = argparse.ArgumentParser(description="Run STALE contradiction detection evaluation")
+    parser.add_argument("--provider", choices=["mock", "bedrock"], default="mock")
+    parser.add_argument("--model", type=str, default=None, help="Bedrock model ID override")
+    parser.add_argument("--mode", choices=["mock-pairs", "full"], default="mock-pairs",
+                        help="mock-pairs: simple TDA test; full: HuggingFace STALE dataset")
+    parser.add_argument("--max-samples", type=int, default=None, help="Limit samples (full mode)")
+    parser.add_argument("--enable-cascade", action="store_true", default=True)
+    parser.add_argument("--no-cascade", action="store_true", help="Disable cascade reasoning")
+    parser.add_argument("--output", type=Path, default=None, help="Output directory")
+    args = parser.parse_args()
+
+    # Select provider
+    if args.provider == "bedrock":
+        model_id = args.model or "anthropic.claude-haiku-4-5-20251001-v1:0"
+        print(f"Provider: Bedrock ({model_id})")
+        provider = BedrockProvider(model_id=model_id)
+    else:
+        print("Provider: MockProvider")
+        provider = MockProvider(default_response="NO")
+
+    enable_cascade = not args.no_cascade
+
+    if args.mode == "full":
+        output_dir = args.output or Path("runs/stale_latest")
+        run_full_stale(provider, output_dir, max_samples=args.max_samples, enable_cascade=enable_cascade)
+    else:
+        # Original mock-pairs mode
+        print("=" * 60)
+        print("STALE Contradiction Detection Evaluation (Mock Pairs)")
+        print("=" * 60)
+
+        pairs = generate_mock_stale_pairs()
+        print(f"\nPairs: {len(pairs)} ({sum(1 for p in pairs if p.is_contradiction)} contradictions, "
+              f"{sum(1 for p in pairs if not p.is_contradiction)} non-contradictions)")
+
+        overall = evaluate_pairs(pairs, provider)
+        print("\n--- Overall Metrics ---")
+        for key, val in overall.to_dict().items():
+            print(f"  {key:<20}: {val}")
+
+        by_category = evaluate_by_category(pairs, provider)
+        print("\n--- Per-Category ---")
+        for cat, cat_metrics in sorted(by_category.items()):
+            print(f"  [{cat}] (n={cat_metrics.total}): Acc={cat_metrics.accuracy:.4f} TPR={cat_metrics.tpr:.4f}")
+
+        if args.output:
+            result_data = {
+                "overall": overall.to_dict(),
+                "per_category": {cat: m.to_dict() for cat, m in by_category.items()},
+            }
+            args.output.mkdir(parents=True, exist_ok=True)
+            (args.output / "mock_results.json").write_text(json.dumps(result_data, indent=2))
+
+        print(f"\nSUMMARY: Accuracy={overall.accuracy:.1%}  F1={overall.f1:.4f}")
 
 
 if __name__ == "__main__":
