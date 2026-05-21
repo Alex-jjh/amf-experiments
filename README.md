@@ -1,68 +1,62 @@
 # AMF Experiments
 
-Experiment harness for [Agent Memory Fabric](../agent-memory-fabric/) — Paper 1 ablation studies.
+Experiment harness for [Agent Memory Fabric](../agent-memory-fabric/).
 
-## Setup
+## Structure
 
-```bash
-cd amf-experiments/
-python -m venv .venv
-source .venv/bin/activate
-pip install -e "../agent-memory-fabric[full]"
-pip install -e "."
+```
+amf-experiments/
+├── benchmarks/
+│   ├── locomo/         # LoCoMo: 4-condition lifecycle ablation
+│   ├── stale/          # STALE: implicit conflict detection
+│   └── state_bench/    # STATE-Bench: agentic memory for enterprise tasks
+├── runs/               # All experiment results (permanent log)
+│   ├── locomo_*/       # LoCoMo runs
+│   ├── stale_*/        # STALE runs
+│   └── state_bench_*/  # STATE-Bench runs
+├── docs/               # Research documentation
+└── pyproject.toml
 ```
 
 ## Running Experiments
 
-**Always run from this directory (`amf-experiments/`):**
+### LoCoMo (lifecycle ablation, ~30 min with 1 entry)
 
-### Synthetic (quick smoke test, no LLM calls)
 ```bash
 cd ~/workspace/agent-memory-project/amf-experiments/
 source .venv/bin/activate
-python -m benchmarks.run_experiment --synthetic --provider mock --output runs/smoke-test
-```
-
-### LoCoMo single entry (with Bedrock, ~30 min)
-```bash
-cd ~/workspace/agent-memory-project/amf-experiments/
-source .venv/bin/activate
-RUN_DIR=runs/$(date +%Y-%m-%d_%H%M)_locomo-1entry
+RUN_DIR=runs/locomo_$(date +%Y-%m-%d_%H%M)
 mkdir -p $RUN_DIR
-python -m benchmarks.run_experiment \
-  --data benchmarks/data/locomo-raw/data/locomo10.json \
+python -m benchmarks.locomo.run_experiment \
+  --data benchmarks/locomo/data/locomo-raw/data/locomo10.json \
   --max-entries 1 \
   --provider bedrock \
   --output $RUN_DIR \
   2>&1 | tee $RUN_DIR/experiment.log
 ```
 
-### Full 10-entry run (~5 hours)
+### STALE (conflict detection)
+
 ```bash
 cd ~/workspace/agent-memory-project/amf-experiments/
 source .venv/bin/activate
-RUN_DIR=runs/$(date +%Y-%m-%d_%H%M)_locomo-full
+pip install datasets  # first time only
+python -m benchmarks.stale.download_data
+RUN_DIR=runs/stale_$(date +%Y-%m-%d_%H%M)
 mkdir -p $RUN_DIR
-python -m benchmarks.run_experiment \
-  --data benchmarks/data/locomo-raw/data/locomo10.json \
-  --provider bedrock \
-  --output $RUN_DIR \
-  2>&1 | tee $RUN_DIR/experiment.log
+python -m benchmarks.stale.run_stale --provider bedrock --output $RUN_DIR 2>&1 | tee $RUN_DIR/experiment.log
 ```
 
-Results go directly to `runs/` — each run is self-contained with results JSON + log.
+### STATE-Bench (enterprise tasks, requires GPT-5.1)
 
-## Four Conditions
+See `benchmarks/state_bench/README.md` for full setup.
 
-| Condition | Description |
-|-----------|-------------|
-| `flat` | No decay, no lifecycle. Naive append-only. |
-| `continuous_decay` | Power-law decay affects ranking but no state transitions. |
-| `lifecycle` | Discrete state machine (Active→Decided→Archived→Expired). |
-| `semantic_lifecycle` | Lifecycle + LLM contradiction detection for semantic archival. |
+## Setup
 
-## Parameters (tuned from reference systems)
-
-- `half_life_days = 30` (from Quick Desktop's 30-day trim halflife)
-- `forget_threshold = 0.05` (from CortexGraph's 5% floor)
-- `min_inactive_days = 30` (30 days inactivity before archival eligible)
+```bash
+cd ~/workspace/agent-memory-project/amf-experiments/
+python -m venv .venv
+source .venv/bin/activate
+pip install -e "../agent-memory-fabric[full]"
+pip install -e "."
+```
