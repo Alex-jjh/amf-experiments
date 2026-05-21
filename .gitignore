@@ -8,6 +8,11 @@ build/
 .ruff_cache/
 *.db
 .amf/
+.coverage
+
+# Temporary results (use `runs/` for permanent experiment logs)
 results/
 experiment_output.log
-.coverage
+
+# Keep runs/ tracked — this is our experiment history
+# !runs/
