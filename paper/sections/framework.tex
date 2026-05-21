@@ -129,3 +129,65 @@ Under the Free Energy Principle, every operation minimizes expected surprise:
     \item \textsc{Promote}: Protects memories that consistently \textit{reduce} error
     \item \textsc{Abstain}: Avoids actions when generative model has high uncertainty
 \end{itemize}
+
+\subsection{Orthogonal Dimensions: Content Taxonomy $\times$ Engineering Pipeline}
+
+The 8-tier model describes \textit{what} is remembered (content taxonomy). Orthogonally, four \textit{architectural layers} describe \textit{how} memory is managed (engineering pipeline). Every memory item, regardless of tier, flows through all four layers:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{cp{5.5cm}p{5.5cm}}
+\toprule
+\textbf{Layer} & \textbf{Responsibility} & \textbf{Components} \\
+\midrule
+\textbf{L1: Storage} & Physical organization and indexing & Knowledge graph (entity-relation topology), State machine (lifecycle), Vector index (embedding + BM25), Tiered budget (hot/warm/cold), Folder hierarchy (namespace = implicit ontology) \\
+\textbf{L2: Read} & When to retrieve and what to inject & Proactive gateway ($<$100ms), Multi-signal scorer (semantic + graph + hierarchy + decay + frequency + intent), LLM reranker, Spaced repetition \\
+\textbf{L3: Write} & When to store and how to classify & Write semantics (Replace/Append/Synthesize/Expire/Branch/Promote), Dual-stream (fast append + async consolidation), Contradiction detection + cascade, Secret scanning \\
+\textbf{L4: User} & Transparency and control & User can pin/flag/browse/confirm/archive, File-based visibility (Obsidian), Interpretation rules for the LLM \\
+\bottomrule
+\end{tabular}
+\caption{Four engineering layers orthogonal to the 8 content tiers.}
+\label{tab:layers}
+\end{table}
+
+The relationship between dimensions forms a matrix: each cell represents a specific engineering concern for a specific memory type. For example:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Episodic $\times$ L1}: Graph + vector + filesystem with lifecycle state per node
+    \item \textbf{Episodic $\times$ L3}: Contradiction detection + cascade archival
+    \item \textbf{Procedural $\times$ L2}: Domain expansion (tool-specific memory surfaces when tool is active)
+    \item \textbf{Procedural $\times$ L3}: Reinforcement (success $\to$ strengthen, failure $\to$ GC)
+    \item \textbf{Normative $\times$ L4}: User directly sets preferences and alignment constraints
+    \item \textbf{Metamemory $\times$ L2}: Abstain gate prevents retrieval when confidence insufficient
+    \item \textbf{Prospective $\times$ L3}: Schedule creation on intent detection; cancel on fulfillment
+    \item \textbf{Semantic $\times$ L1}: Bitemporal versioning (\texttt{valid\_at}/\texttt{invalid\_at})
+\end{itemize}
+
+\noindent This two-dimensional framing ensures completeness: any future memory concept can be located in the matrix by asking (1) which tier does it belong to? and (2) which layer manages it?
+
+\subsection{The Complete AMF Component Map}
+
+Mapping the full system against both dimensions:
+
+\begin{table}[h]
+\centering
+\footnotesize
+\begin{tabular}{lcccc}
+\toprule
+& \textbf{L1: Storage} & \textbf{L2: Read} & \textbf{L3: Write} & \textbf{L4: User} \\
+\midrule
+\textbf{T1 Sensory} & Event queue & Attention filter & Token ingest & (invisible) \\
+\textbf{T2 Working} & KV cache / ctx window & Pipeline budget & Compaction & (invisible) \\
+\textbf{T3 Episodic} & Graph+Vector+MD files & Multi-signal score & Contradict+Decay & Pin/Archive \\
+\textbf{T4 Semantic} & Graph+Bitemporal & Reranker & Consolidate & Browse/Edit \\
+\textbf{T5 Procedural} & MCP registry & Domain expansion & Reinforce/GC & Confirm/Reject \\
+\textbf{T6 Prospective} & Scheduler store & Trigger match & Schedule/Cancel & Set reminders \\
+\textbf{T7 Metamemory} & Confidence DB & Abstain gate & Record outcome & View confidence \\
+\textbf{T8 Normative} & Protected store & Constraint filter & Write-protect & Set preferences \\
+\bottomrule
+\end{tabular}
+\caption{The 8-Tier $\times$ 4-Layer completeness matrix. Each cell represents a concrete engineering concern.}
+\label{tab:matrix}
+\end{table}
+
+\noindent This matrix is the \textit{completeness guarantee} of the AMF framework: if a memory concept cannot be placed in this matrix, the framework is incomplete. Conversely, every cell that currently has no implementation represents a known gap and future work item.
