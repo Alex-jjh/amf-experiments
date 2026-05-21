@@ -1,84 +1,131 @@
 \section{The Memory Fabric Framework}
 
-\subsection{Four-Tier Architecture}
+\subsection{Eight-Tier Architecture}
 
-AMF organizes agent memory into four tiers, each with distinct lifecycle semantics:
+AMF organizes agent memory into eight tiers, each grounded in distinct cognitive science origins and requiring differentiated lifecycle management:
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lllll}
+\small
+\begin{tabular}{clp{2.8cm}p{2.5cm}p{4cm}}
 \toprule
-\textbf{Tier} & \textbf{Content} & \textbf{Lifecycle} & \textbf{Decay Model} & \textbf{Example} \\
+\textbf{\#} & \textbf{Tier} & \textbf{Cognitive Origin} & \textbf{Lifecycle} & \textbf{Agent Implementation} \\
 \midrule
-Episodic & Personal facts & State machine & Ebbinghaus + contradiction & ``User lives in Sydney'' \\
-Semantic & Documents/knowledge & Version management & None (permanent) & API documentation \\
-Procedural & Skills/workflows & Reinforcement & Confidence (Beta dist.) & ``Use --format json'' \\
-Working & Session context & TTL auto-expire & Fixed timeout & Current conversation \\
+1 & Sensory Buffer & Atkinson-Shiffrin (1968) & Circular buffer / TTL & Event firehose, raw token stream \\
+2 & Working Memory & Baddeley \& Hitch (1974) & Session-scoped, capacity-bounded & Context window with active compaction \\
+3 & Episodic Memory & Tulving (1972) & State machine (decay + contradiction) & Conversation facts with lifecycle transitions \\
+4 & Semantic Memory & Collins \& Quillian (1969) & Version management (no decay) & Knowledge graph, LLM Wiki, Markdown \\
+5 & Procedural Memory & Squire (1992) & Reinforcement (success/failure) & MCP tools, cached routines, memoization \\
+6 & Prospective Memory & McDaniel \& Einstein (2007) & Completion/cancellation-driven & Task scheduler, cron, deferred intentions \\
+7 & Metamemory & Nelson \& Narens (1990) & Continuous calibration & Confidence engine, abstention gate \\
+8 & Normative Memory & Wegner (1985) & Protected (never auto-expire) & Preferences, alignment, social constraints \\
 \bottomrule
 \end{tabular}
-\caption{Four memory tiers with differentiated lifecycle policies.}
-\label{tab:tiers}
+\caption{The 8-tier Agent Memory Fabric architecture.}
+\label{tab:8tier}
 \end{table}
+
+\subsection{Tier Interactions: The Consolidation Flow}
+
+Information flows through tiers following biological consolidation:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Sensory $\to$ Working}: Attention filtering (AbstainGate) selects relevant input
+    \item \textbf{Working $\to$ Episodic}: Write pipeline extracts memory-worthy content
+    \item \textbf{Episodic $\to$ Semantic}: Background consolidation computes colimits---episode clusters become stable concepts
+    \item \textbf{Episodic $\to$ Procedural}: Successful action sequences compiled into cached routines (SOAR chunking)
+    \item \textbf{Semantic $\to$ Prospective}: Knowledge of future events creates deferred intentions
+    \item \textbf{All $\to$ Metamemory}: Confidence tracking aggregates reliability across tiers
+    \item \textbf{Normative $\to$ All}: Constraints bound what can be stored, retrieved, or forgotten
+\end{enumerate}
 
 \subsection{Discrete Lifecycle State Machine}
 
-The core of AMF is a four-state machine governing memory lifecycle:
+The core state machine governs Tier 3 (Episodic) with tier-specific adaptations:
 
 \begin{equation}
 \textsc{Active} \xrightarrow{\text{promote}} \textsc{Decided} \xrightarrow{\text{archive}} \textsc{Archived} \xrightarrow{\text{expire}} \textsc{Expired}
 \end{equation}
 
-\noindent with recovery path: $\textsc{Archived} \xrightarrow{\text{reactivate}} \textsc{Active}$
+\noindent with recovery: $\textsc{Archived} \xrightarrow{\text{reactivate}} \textsc{Active}$
 
-\textbf{Transition predicates} (evaluated periodically or on events):
+\textbf{Per-tier lifecycle semantics:}
 \begin{itemize}[leftmargin=*]
-    \item \textbf{PromotionPredicate}: Active $\to$ Decided when composite\_score $\geq \tau_p$ OR access\_count $\geq k$ within window $w$
-    \item \textbf{TemporalDecayPredicate}: Active $\to$ Archived when decay $< \tau_f$ AND inactive\_days $> d_{\min}$ (modulated by confidence)
-    \item \textbf{ContradictionPredicate}: Active $\to$ Archived when LLM detects semantic contradiction with new information
-    \item \textbf{CascadePredicate}: Active $\to$ Archived when a dependent memory's practical basis is invalidated
-    \item \textbf{TTLExpiration}: Any $\to$ Expired when wall-clock exceeds TTL
-    \item \textbf{InactivityArchive}: Decided $\to$ Archived after extended inactivity ($> 30$ days)
+    \item \textbf{Episodic}: Full state machine with decay + contradiction + cascade
+    \item \textbf{Semantic}: No decay; versioned via \texttt{valid\_at}/\texttt{invalid\_at}
+    \item \textbf{Procedural}: Confidence-driven; auto-delete after repeated failures
+    \item \textbf{Prospective}: Transitions to Expired when intention fulfilled/cancelled
+    \item \textbf{Normative}: Protected; only manual user transitions permitted
 \end{itemize}
 
-\subsection{Parameter-Driven Universality}
+\subsection{Ten Universal Operations}
 
-A single architecture serves multiple use cases through parameter adjustment:
+Drawing from Category Theory and Active Inference, AMF defines ten core operations:
 
 \begin{table}[h]
 \centering
-\begin{tabular}{lccc}
+\small
+\begin{tabular}{lll}
 \toprule
-\textbf{Parameter} & \textbf{Personal Assistant} & \textbf{Enterprise Agent} & \textbf{Coding Agent} \\
+\textbf{Operation} & \textbf{Description} & \textbf{Biological Analog} \\
 \midrule
-half\_life\_days & 30 & $\infty$ & 90 \\
-forget\_threshold & 0.05 & 0.0 (never) & 0.01 \\
-min\_inactive\_days & 21 & $\infty$ & 60 \\
-enable\_cascade & true & false & false \\
-protection\_tags & \{profile, preference\} & \{all\} & \{procedure\} \\
+\textsc{Write} & Append observation to episodic log & Hippocampal encoding \\
+\textsc{Attend} & Select items into working memory & Attention gating \\
+\textsc{Consolidate} & Cluster episodes into concepts (colimit) & Sleep replay / SWR \\
+\textsc{Retrieve} & Content-addressable search & Spreading activation \\
+\textsc{Decay} & Time-based activation weakening & Ebbinghaus forgetting \\
+\textsc{Contradict} & Archive semantically invalidated items & Reconsolidation \\
+\textsc{Cascade} & Propagate invalidation to dependents & TMS dependency propagation \\
+\textsc{Promote} & Elevate to higher persistence tier & Generational GC \\
+\textsc{Protect} & Lock from automatic transitions & Flashbulb / amygdala \\
+\textsc{Abstain} & Refuse when confidence insufficient & Metamemory FOK gate \\
 \bottomrule
 \end{tabular}
-\caption{Same architecture, different parameters for different agent types.}
-\label{tab:params}
+\caption{Ten universal memory operations.}
+\label{tab:ops}
 \end{table}
 
 \subsection{Cascade Contradiction Reasoning}
 
-When a direct contradiction is detected (e.g., ``moved from Shanghai to Sydney''), AMF identifies secondary memories whose \textit{practical basis} has changed:
-
+When prediction error occurs (Active Inference framing), AMF propagates invalidation:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Direct detection}: LLM compares new content against semantically similar existing memories
-    \item \textbf{Affected domain reasoning}: LLM identifies which other knowledge domains are impacted (e.g., commute, local contacts)
-    \item \textbf{Candidate retrieval}: FTS search in affected domains
-    \item \textbf{Cascade validation}: Lightweight LLM check per candidate
+    \item \textbf{Direct detection}: LLM identifies semantic contradiction
+    \item \textbf{Affected domain reasoning}: LLM identifies secondary impacted domains
+    \item \textbf{Candidate retrieval}: FTS/embedding search in affected domains
+    \item \textbf{Cascade validation}: Per-candidate YES/NO gate
 \end{enumerate}
 
-\noindent This addresses Type II (cascading) invalidation in the STALE taxonomy \cite{stale2026}, where most systems achieve $<20\%$ accuracy.
+\subsection{Parameter-Driven Universality}
 
-\subsection{Confidence Tracking}
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Parameter} & \textbf{Personal} & \textbf{Enterprise} & \textbf{Coding} & \textbf{Embodied} \\
+\midrule
+Episodic half\_life & 30d & $\infty$ & 90d & 7d \\
+forget\_threshold & 0.05 & 0.0 & 0.01 & 0.1 \\
+cascade\_enabled & true & false & false & true \\
+prospective\_enabled & true & false & true & true \\
+normative\_protection & preferences & all & procedures & safety \\
+consolidation\_freq & 24h & 168h & 8h & 1h \\
+\bottomrule
+\end{tabular}
+\caption{Same architecture, different parameters for different agent types.}
+\label{tab:universality}
+\end{table}
 
-Each memory carries Bayesian confidence via a Beta distribution:
+\subsection{Confidence as Prediction Error Minimization}
+
+Each memory carries Bayesian confidence (Beta distribution):
 \begin{equation}
     \text{effective\_confidence} = (\text{base\_conf})^{0.7} \times \max(\text{recent\_ema}, 0.01)^{0.3}
 \end{equation}
 
-\noindent where base\_conf $= \alpha / (\alpha + \beta)$ is the Beta distribution mean and recent\_ema is an exponentially-weighted moving average of recent outcomes. This enables evidence-weighted lifecycle decisions: high-confidence memories resist archival; low-confidence memories are archived faster.
+Under the Free Energy Principle, every operation minimizes expected surprise:
+\begin{itemize}[leftmargin=*]
+    \item \textsc{Contradict}: Removes memories that \textit{increase} prediction error
+    \item \textsc{Consolidate}: Compresses into models that \textit{reduce} future error
+    \item \textsc{Promote}: Protects memories that consistently \textit{reduce} error
+    \item \textsc{Abstain}: Avoids actions when generative model has high uncertainty
+\end{itemize}

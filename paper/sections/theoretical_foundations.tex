@@ -1,64 +1,98 @@
 \section{Theoretical Foundations}
 
-AMF's architecture is not ad hoc---it operationalizes well-established models from cognitive science, operating systems, and knowledge representation. This section traces the theoretical lineage of each design decision.
+AMF's architecture rests on three converging theoretical pillars: cognitive science memory models, the Free Energy Principle from computational neuroscience, and Category Theory from mathematics. Their convergence on the same architectural principles---multi-tiered, activation-based, consolidation-driven memory with principled forgetting---provides unusually strong theoretical grounding for an engineering system.
 
-\subsection{Cognitive Science: Four Memory Systems}
+\subsection{Pillar I: Cognitive Science --- The Full Memory Taxonomy}
 
-The distinction between memory types has been a cornerstone of cognitive psychology since Tulving's seminal work \cite{tulving1972}:
-
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Episodic memory}: Personal experiences bound to specific times and contexts. Characterized by temporal decay, susceptibility to interference, and update-on-contradiction \cite{loftus1975}. AMF's primary focus.
-    \item \textbf{Semantic memory}: Decontextualized world knowledge. Does not decay but may be revised through version updates \cite{collins1969}.
-    \item \textbf{Procedural memory}: Implicit skills acquired through practice. Strengthened by successful application, weakened by failure \cite{anderson1982,squire1992}.
-    \item \textbf{Working memory}: Capacity-limited active processing buffer \cite{baddeley1974,miller1956}. Corresponds to the LLM context window.
-\end{itemize}
-
-\noindent Each type requires distinct lifecycle management---a key insight that existing unified-memory systems (Mem0, Letta) overlook by treating all memories identically.
-
-\subsection{Decay and Activation: From Continuous to Discrete}
-
-ACT-R \cite{anderson2004} models memory retrieval through \textit{activation levels} following power-law decay:
-\begin{equation}
-    A_i = \ln\left(\sum_{j=1}^{n} t_j^{-d}\right)
-\end{equation}
-where $t_j$ are times since each access and $d \approx 0.5$ is the decay rate. A memory is retrievable only when $A_i$ exceeds a threshold $\tau$.
-
-AMF \textit{discretizes} this continuous activation into four explicit states:
-\begin{itemize}[leftmargin=*]
-    \item $A_i > \tau_{\text{promote}}$: \textsc{Decided} (high-value, protected)
-    \item $\tau_{\text{forget}} < A_i \leq \tau_{\text{promote}}$: \textsc{Active} (normal retrieval)
-    \item $A_i \leq \tau_{\text{forget}}$: \textsc{Archived} (excluded from default retrieval, recoverable)
-    \item Explicit expiration: \textsc{Expired} (terminal, not recoverable)
-\end{itemize}
-
-\noindent This discretization sacrifices granularity for \textit{interpretability}: users and developers can understand exactly what ``archived'' means, unlike a continuous score of 0.037.
-
-\subsection{Truth Maintenance and Belief Revision}
-
-Truth Maintenance Systems (TMS) \cite{dekleer1986} label beliefs as IN, OUT, or UNKNOWN with dependency-directed transitions triggered by contradictions. When a justification for a belief is invalidated, the belief transitions to OUT and dependent beliefs are re-evaluated.
-
-AMF adapts this principle:
-\begin{itemize}[leftmargin=*]
-    \item Contradiction detection ($\approx$ justification invalidation) triggers Active $\to$ Archived
-    \item Cascade reasoning ($\approx$ dependency propagation) identifies downstream affected memories
-    \item The \texttt{superseded\_by} field ($\approx$ TMS dependency link) records provenance
-\end{itemize}
-
-\subsection{Operating Systems: Page Replacement and Garbage Collection}
-
-The OS memory hierarchy provides operational precedent:
-\begin{itemize}[leftmargin=*]
-    \item \textbf{Page replacement} (Clock/LRU): Pages transition from referenced $\to$ unreferenced $\to$ evicted \cite{tanenbaum2014}. AMF's Active $\to$ Archived mirrors this.
-    \item \textbf{Generational GC} \cite{ungar1984}: Most objects are short-lived (``infant mortality''). Survivors are promoted to older generations with less frequent collection. AMF's PromotionPredicate implements exactly this.
-    \item \textbf{MemGPT} \cite{packer2023}: Directly applies virtual memory paging to LLM context management, validating the analogy.
-\end{itemize}
-
-\subsection{Synthesis: Why Discrete States?}
-
-Existing agent memory systems use either (a) no lifecycle management (Mem0, Letta), (b) continuous decay (CortexGraph), or (c) capacity-triggered eviction (StageMem). AMF's discrete states offer three unique advantages:
+The standard four-tier model (episodic, semantic, procedural, working) derives from Tulving \cite{tulving1972} and Squire \cite{squire1992}. However, 50 years of subsequent research identifies at least eight functionally distinct memory systems:
 
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Intent encoding}: ``Archived'' means deliberately removed due to contradiction; ``Expired'' means explicitly invalidated. Continuous decay cannot distinguish these.
-    \item \textbf{Recoverability}: Archived memories can be reactivated; expired cannot. This mirrors the episodic/semantic distinction (personal facts may be re-validated; expired TTLs cannot).
-    \item \textbf{Auditability}: Each state transition has a recorded reason, enabling user inspection and trust.
+    \item \textbf{Sensory Buffer} (Atkinson-Shiffrin, 1968): Raw perceptual input held for milliseconds before selective attention filters it. Agent analog: token stream / event firehose before processing.
+
+    \item \textbf{Working Memory} (Baddeley \& Hitch, 1974 \cite{baddeley1974}): Capacity-limited active processing space with a central executive controlling attention. Agent analog: LLM context window with active management (not passive dumping).
+
+    \item \textbf{Episodic Memory} (Tulving, 1972 \cite{tulving1972}): Personal experiences bound to specific times and contexts, subject to temporal decay and interference. Agent analog: conversation facts with lifecycle state transitions.
+
+    \item \textbf{Semantic Memory} (Tulving, 1972; Collins \& Quillian, 1969 \cite{collins1969}): Decontextualized world knowledge organized in schema/ontology. Does not decay but undergoes version updates. Agent analog: knowledge graphs, documentation, LLM Wiki pattern.
+
+    \item \textbf{Procedural Memory} (Squire, 1992 \cite{squire1992}; Anderson, 1982 \cite{anderson1982}): Implicit skills acquired through practice, progressing through Fitts \& Posner's stages (cognitive $\to$ associative $\to$ autonomous). Agent analog: MCP tools, cached execution trajectories, memoized routines.
+
+    \item \textbf{Prospective Memory} (McDaniel \& Einstein, 2007): Remembering to perform future intentions. Relies on both active monitoring and spontaneous retrieval triggered by environmental cues. Agent analog: task scheduling, deferred actions, cron-driven intentions.
+
+    \item \textbf{Metamemory} (Nelson \& Narens, 1990): Introspective knowledge of one's own memory capabilities. Produces Judgments of Learning (JOLs) and Feelings of Knowing (FOK). Agent analog: confidence calibration, hallucination prevention, strategic abstention.
+
+    \item \textbf{Normative/Social Memory} (Halbwachs; Wegner's Transactive Memory, 1985): Shared knowledge across individuals; constraints and norms that bound behavior. Agent analog: preference profiles, alignment rules, multi-agent coordination, organizational policies.
 \end{enumerate}
+
+\noindent Each type requires distinct lifecycle semantics---a finding that invalidates the ``one-size-fits-all'' approach of current unified-memory systems.
+
+\subsubsection{Additional Specialized Types}
+
+Several specialized memory phenomena inform AMF design decisions:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Source Memory} (Johnson, 1993): Remembering \textit{where} information was acquired $\to$ provenance tracking
+    \item \textbf{Flashbulb Memory} (Brown \& Kulik, 1977): Vivid single-shot encoding of consequential events $\to$ high-confidence, single-exposure facts that bypass gradual consolidation
+    \item \textbf{Affective Memory} (McGaugh): Emotional arousal modulates consolidation strength $\to$ preference weighting, user satisfaction gradients
+    \item \textbf{Spatial Memory} (O'Keefe \& Nadel, 1978): Cognitive maps of environments $\to$ project structure awareness, repository navigation
+    \item \textbf{Chronesthesia} (Tulving, 2002): Mental time travel---projecting into imagined futures $\to$ simulation, hypothesis generation, forward planning
+\end{itemize}
+
+\subsection{Pillar II: Free Energy Principle and Active Inference}
+
+Karl Friston's Free Energy Principle (FEP) provides the \textit{unifying theoretical axiom} for AMF:
+
+\begin{quote}
+\textit{Memory is not the passive retrieval of archival state, but the continuous, active minimization of prediction error through the evolution of an agent's generative model.}
+\end{quote}
+
+Under Active Inference, an organism maintains an internal generative model and minimizes variational free energy (``surprisal'') through two routes:
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Perceptual inference}: Update the generative model to match incoming data (= learning, memory consolidation)
+    \item \textbf{Active inference}: Act on the environment to make sensory data match predictions (= tool use, information seeking)
+\end{enumerate}
+
+For AMF, this provides a \textit{principled reason for forgetting}: a memory should be archived when retaining it \textit{increases} prediction error (because the fact is now stale/contradicted). Conversely, a memory should be protected when it \textit{reduces} prediction error (high confidence, frequently validated). The lifecycle state machine is thus not arbitrary engineering---it is the minimal apparatus for maintaining a prediction-error-minimizing generative model under bounded resources.
+
+\textbf{Formal connection}: AMF's Bayesian confidence ($\alpha/\beta$ Beta distribution) directly implements the posterior update rule of Active Inference. Each recorded outcome (success/failure) is a Bayesian observation that updates the agent's belief about a memory's reliability.
+
+\subsection{Pillar III: Category Theory and Memory Evolutive Systems}
+
+Category Theory provides the mathematical structure for AMF's evolution over time:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Memory Evolutive Systems} (Ehresmann \& Vanbremeersch): Model autonomous systems as dynamic categories that evolve through \textit{complexification}---the mathematical operation of taking a colimit. When multiple low-level episodic events cluster, the colimit produces a higher-level semantic concept.
+
+    \item \textbf{Kan Extensions} (from Categorical Database Theory, Spivak): When an agent's ontology changes, memory schema migration is executed via left/right Kan extensions, ensuring zero data loss during complexification.
+
+    \item \textbf{Functorial Evolution}: The transformation from one memory state to another is a structure-preserving functor. State transitions in AMF's lifecycle are morphisms in a category of agent states.
+\end{itemize}
+
+\noindent In practice, this manifests as AMF's consolidation mechanism: episodic observations are periodically composed (colimit) into semantic knowledge, with provenance edges preserved as natural transformations.
+
+\subsection{Pillar IV: Operating Systems and Computer Science}
+
+Three CS paradigms validate AMF's discrete-state approach:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Caching hierarchies} (L1/L2/L3/RAM/SSD): Direct mapping to memory tiers. Working memory = L1 (fast, small), Episodic = RAM (moderate), Semantic = SSD (large, persistent), Archived = cold storage (recoverable).
+
+    \item \textbf{Generational GC}: Most objects are short-lived (``infant mortality''). Survivors are promoted to older generations with less frequent collection. = AMF's PromotionPredicate.
+
+    \item \textbf{Write-Ahead Logs / Event Sourcing}: All events are immutably logged; materialized views (semantic knowledge) are derived projections. This separates ``what happened'' (episodic) from ``what is currently known'' (semantic).
+
+    \item \textbf{Truth Maintenance Systems} (de Kleer, 1986): Beliefs labeled IN/OUT/UNKNOWN with dependency-directed transitions. = AMF's Active/Archived/Expired states with \texttt{superseded\_by} links.
+\end{itemize}
+
+\subsection{Synthesis: The Convergence Argument}
+
+The remarkable finding is that cognitive science, computational neuroscience, category theory, and computer systems engineering \textit{independently converge} on the same architectural principles:
+
+\begin{enumerate}[leftmargin=*]
+    \item Multi-tiered storage with different persistence semantics per tier
+    \item Activation-based retrieval with decay and boosting
+    \item Consolidation from episodic to semantic (hippocampal replay = background daemon)
+    \item Principled forgetting driven by prediction error / utility
+    \item Discrete states encoding intent (not just continuous scores)
+\end{enumerate}
+
+\noindent AMF operationalizes this convergence into a deployable system.
