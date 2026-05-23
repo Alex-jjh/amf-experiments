@@ -187,11 +187,26 @@ Alex will manually curate into proper BibTeX citations.
 ## Emerging Paradigms
 
 - **MCP (Model Context Protocol)**: Tools as externalized procedural memory
-- **Karpathy's LLM Wiki pattern**: Agent maintains evolving markdown knowledge base
+- **Karpathy's LLM Wiki pattern** (2026): Agent maintains evolving markdown knowledge base.
+  - Gist: https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f
+  - Three layers: raw sources (immutable) / wiki (LLM-owned) / schema (CLAUDE.md/AGENTS.md)
+  - Operations: ingest, query, **lint** (orphan/contradiction/stale-claim sweep)
+  - Index-based navigation (`index.md`) over embedding RAG at moderate scale
+  - "Good answers can be filed back into the wiki as new pages" — query→wiki promotion
 - **Agent-Computer Interfaces (ACI)**: Screen/file state as extended working memory
 - **Extended Mind Thesis** (Clark & Chalmers, 1998): External tools as cognitive elements
 - **Multi-agent memory sharing**: Consensus vs private memory
 - **Self-evolving agents**: Memory that changes the agent's own behavior
+
+---
+
+## Historical Vision
+
+- **Vannevar Bush** (1945) "As We May Think", *Atlantic Monthly* — the **Memex**:
+  personal curated knowledge store with associative trails between documents.
+  The unsolved piece in 1945 was *who maintains the connections*; LLMs now handle
+  bookkeeping at zero marginal cost. Direct ancestor of modern hypertext, wikis,
+  and the LLM Wiki pattern.
 
 ---
 

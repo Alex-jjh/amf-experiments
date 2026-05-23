@@ -14,7 +14,7 @@ AMF organizes agent memory into eight tiers, each grounded in distinct cognitive
 1 & Sensory Buffer & Atkinson-Shiffrin (1968) & Circular buffer / TTL & Event firehose, raw token stream \\
 2 & Working Memory & Baddeley \& Hitch (1974) & Session-scoped, capacity-bounded & Context window with active compaction \\
 3 & Episodic Memory & Tulving (1972) & State machine (decay + contradiction) & Conversation facts with lifecycle transitions \\
-4 & Semantic Memory & Collins \& Quillian (1969) & Version management (no decay) & Knowledge graph, LLM Wiki, Markdown \\
+4 & Semantic Memory & Collins \& Quillian (1969) & Version management (no decay) & Knowledge graph + LLM Wiki: immutable sources \emph{and} synthesized pages \\
 5 & Procedural Memory & Squire (1992) & Reinforcement (success/failure) & MCP tools, cached routines, memoization \\
 6 & Prospective Memory & McDaniel \& Einstein (2007) & Completion/cancellation-driven & Task scheduler, cron, deferred intentions \\
 7 & Metamemory & Nelson \& Narens (1990) & Continuous calibration & Confidence engine, abstention gate \\
@@ -25,6 +25,19 @@ AMF organizes agent memory into eight tiers, each grounded in distinct cognitive
 \label{tab:8tier}
 \end{table}
 
+\subsubsection{Tier 4 Sub-strata: Sources vs.\ Synthesis}
+
+Within Semantic Memory, AMF distinguishes two sub-strata that share the same persistence semantics but differ in authorship and editability---a distinction made explicit by Karpathy's three-layer LLM Wiki architecture \cite{karpathy2026_llmwiki}:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{T4a --- Primary sources} (immutable, human-curated): Articles, papers, PDFs, repository code, transcripts. The agent reads from this layer but never modifies it. This is the agent's ground-truth corpus and corresponds directly to Karpathy's ``raw sources'' layer.
+    \item \textbf{T4b --- Synthesized knowledge} (mutable, agent-owned): Entity pages, concept summaries, comparison tables, indexed catalogs. The agent owns this layer entirely---creating, updating, and cross-linking pages as new sources arrive. This corresponds to Karpathy's ``wiki'' layer.
+\end{itemize}
+
+\noindent The schema layer (e.g., \texttt{CLAUDE.md}, \texttt{AGENTS.md}) that governs \textit{how} the agent maintains T4b is not part of Tier 4 itself; it is an instance of Tier 8 (Normative Memory)---a protected configuration that bounds agent behavior. The full Karpathy three-layer pattern thus instantiates as: raw sources $=$ T4a, wiki $=$ T4b, schema $=$ T8.
+
+This sub-stratum split clarifies a confusion in the existing literature: systems that store ``documents'' and systems that store ``knowledge graph nodes'' are operating at different sub-strata of the same tier, not at different tiers. Both require version management (\texttt{valid\_at}/\texttt{invalid\_at}) but only T4b carries the burden of \textsc{Consolidate} and \textsc{Lint}.
+
 \subsection{Tier Interactions: The Consolidation Flow}
 
 Information flows through tiers following biological consolidation:
@@ -32,6 +45,7 @@ Information flows through tiers following biological consolidation:
     \item \textbf{Sensory $\to$ Working}: Attention filtering (AbstainGate) selects relevant input
     \item \textbf{Working $\to$ Episodic}: Write pipeline extracts memory-worthy content
     \item \textbf{Episodic $\to$ Semantic}: Background consolidation computes colimits---episode clusters become stable concepts
+    \item \textbf{Query-driven Episodic $\to$ Semantic}: Synthesized answers to user queries are filed back as Tier 4b pages, so explorations compound into the knowledge base \cite{karpathy2026_llmwiki}---a foreground promotion path orthogonal to the background consolidation daemon
     \item \textbf{Episodic $\to$ Procedural}: Successful action sequences compiled into cached routines (SOAR chunking)
     \item \textbf{Semantic $\to$ Prospective}: Knowledge of future events creates deferred intentions
     \item \textbf{All $\to$ Metamemory}: Confidence tracking aggregates reliability across tiers
@@ -82,9 +96,9 @@ The core state machine governs Tier 3 (Episodic) with tier-specific adaptations:
     \item \textbf{Normative}: Protected; only manual user transitions permitted
 \end{itemize}
 
-\subsection{Ten Universal Operations}
+\subsection{Eleven Universal Operations}
 
-Drawing from Category Theory and Active Inference, AMF defines ten core operations:
+Drawing from Category Theory, Active Inference, and the LLM Wiki maintenance pattern \cite{karpathy2026_llmwiki}, AMF defines eleven core operations:
 
 \begin{table}[h]
 \centering
@@ -103,11 +117,14 @@ Drawing from Category Theory and Active Inference, AMF defines ten core operatio
 \textsc{Promote} & Elevate to higher persistence tier & Generational GC \\
 \textsc{Protect} & Lock from automatic transitions & Flashbulb / amygdala \\
 \textsc{Abstain} & Refuse when confidence insufficient & Metamemory FOK gate \\
+\textsc{Lint} & Periodic integrity sweep of the memory graph & Off-line consolidation QC \\
 \bottomrule
 \end{tabular}
-\caption{Ten universal memory operations.}
+\caption{Eleven universal memory operations.}
 \label{tab:ops}
 \end{table}
+
+\noindent The \textsc{Lint} operation deserves explicit treatment because it is invisible in most current systems yet essential to long-term memory health. Unlike \textsc{Decay} (time-driven, per-item) and \textsc{Contradict} (event-driven, on write), \textsc{Lint} is a periodic graph-level sweep that detects: (i) \textit{orphan items} with no inbound references, (ii) \textit{missing cross-references} between semantically related items, (iii) \textit{stale claims} that newer evidence has superseded but never explicitly contradicted, (iv) \textit{dangling concepts} mentioned but lacking their own memory node, and (v) \textit{provenance gaps} where confidence cannot be re-derived. This is the maintenance burden that humans abandon wikis over, and is precisely what makes the LLM-as-curator pattern viable \cite{karpathy2026_llmwiki}. AMF promotes \textsc{Lint} from an ad hoc background script to a first-class lifecycle operation, parameterized by frequency and scope per tier.
 
 \subsection{Cascade Contradiction Reasoning}
 
@@ -204,7 +221,8 @@ Mapping the full system against both dimensions:
 \textbf{T1 Sensory} & Event queue & Attention filter & Token ingest & (invisible) \\
 \textbf{T2 Working} & KV cache / ctx window & Pipeline budget & Compaction & (invisible) \\
 \textbf{T3 Episodic} & Graph+Vector+MD files & Multi-signal score & Contradict+Decay & Pin/Archive \\
-\textbf{T4 Semantic} & Graph+Bitemporal & Reranker & Consolidate & Browse/Edit \\
+\textbf{T4a Sources} & Immutable corpus & Index/grep + RAG & (read-only) & Curate sources \\
+\textbf{T4b Synth.} & Graph+Bitemporal+MD & Reranker & Consolidate+Lint & Browse/Edit \\
 \textbf{T5 Procedural} & MCP registry & Domain expansion & Reinforce/GC & Confirm/Reject \\
 \textbf{T6 Prospective} & Scheduler store & Trigger match & Schedule/Cancel & Set reminders \\
 \textbf{T7 Metamemory} & Confidence DB & Abstain gate & Record outcome & View confidence \\

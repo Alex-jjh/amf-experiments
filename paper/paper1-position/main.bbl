@@ -1,4 +1,4 @@
-\begin{thebibliography}{13}
+\begin{thebibliography}{15}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -15,6 +15,12 @@ Alan~D Baddeley and Graham Hitch.
 \newblock Working memory.
 \newblock \emph{Psychology of Learning and Motivation}, 8:\penalty0 47--89,
   1974.
+
+\bibitem[Bush(1945)]{bush1945}
+Vannevar Bush.
+\newblock As we may think.
+\newblock \emph{The Atlantic Monthly}, 176\penalty0 (1):\penalty0 101--108,
+  1945.
 
 \bibitem[Chao et~al.(2026)Chao, Bai, Sheng, Li, and Sun]{stale2026}
 Hanxiang Chao, Yihan Bai, Rui Sheng, Tianle Li, and Yushi Sun.
@@ -37,6 +43,13 @@ Karl Friston.
 Jiarui Han.
 \newblock Stagemem: Lifecycle-managed memory for language models.
 \newblock \emph{arXiv preprint arXiv:2604.16774}, 2026.
+
+\bibitem[Karpathy(2026)]{karpathy2026_llmwiki}
+Andrej Karpathy.
+\newblock Llm wiki: A pattern for building personal knowledge bases using llms.
+\newblock
+  \url{https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f},
+  2026.
 
 \bibitem[McDaniel and Einstein(2007)]{mcdaniel2007}
 Mark~A McDaniel and Gilles~O Einstein.

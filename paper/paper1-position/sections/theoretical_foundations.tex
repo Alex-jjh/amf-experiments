@@ -83,6 +83,10 @@ Three CS paradigms validate AMF's discrete-state approach:
     \item \textbf{Truth Maintenance Systems} (de Kleer, 1986): Beliefs labeled IN/OUT/UNKNOWN with dependency-directed transitions. = AMF's Active/Archived/Expired states with \texttt{superseded\_by} links.
 \end{itemize}
 
+\subsubsection{Historical Vision: From Memex to LLM Wiki}
+
+The architectural intuition behind AMF traces back to Vannevar Bush's \textit{Memex} \cite{bush1945}---a 1945 vision of a personal, curated knowledge store with \textit{associative trails} between documents, in which the connections between items are as valuable as the items themselves. Bush's design has remained partially unrealized for eight decades for one reason: \textit{associative trails require active maintenance}, and humans abandon wikis once the bookkeeping cost outpaces the marginal value. Recent LLM-driven patterns---most explicitly Karpathy's \textit{LLM Wiki} \cite{karpathy2026_llmwiki}---identify this maintenance bottleneck as the missing ingredient and propose an agent-as-curator architecture: the human curates sources and asks questions, while the LLM performs all summarizing, cross-referencing, and integrity checking. AMF generalizes this insight beyond the wiki use case: \textit{every} memory tier requires active maintenance, and the central engineering claim of this paper is that maintenance must be modeled as first-class lifecycle operations rather than left as ad hoc background scripts.
+
 \subsection{Synthesis: The Convergence Argument}
 
 The remarkable finding is that cognitive science, computational neuroscience, category theory, and computer systems engineering \textit{independently converge} on the same architectural principles:
