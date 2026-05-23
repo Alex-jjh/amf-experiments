@@ -38,6 +38,31 @@ Information flows through tiers following biological consolidation:
     \item \textbf{Normative $\to$ All}: Constraints bound what can be stored, retrieved, or forgotten
 \end{enumerate}
 
+\subsection{Context as Ephemeral Projection Surface}
+
+A critical clarification: the LLM context window is not a memory tier in itself, but a \textit{projection surface} where items from all tiers are temporarily rendered for active processing. The context window at any moment contains a mixture of three distinct components:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Sensory input} (Tier 1): The current turn's raw tokens---flows through and is not stored.
+    \item \textbf{Working state} (Tier 2): The conversation history accumulated within the session---capacity-bounded and subject to compaction.
+    \item \textbf{Activated long-term memories} (Tiers 3--8): Items retrieved from persistent storage and temporarily injected into the context. These are not working memory \textit{per se}, but \textit{projections} of long-term memory into the active processing space---analogous to ACT-R's spreading activation temporarily raising chunks above retrieval threshold.
+\end{enumerate}
+
+This framing reveals that ``context management'' is fundamentally a \textbf{scheduling and routing problem}: which long-term memories to activate into the limited projection surface, when to consolidate the projection back into persistent tiers, and---crucially---when to \textit{branch} or \textit{merge} contexts.
+
+\subsubsection{The Context Routing Problem}
+
+Human working memory operates through Baddeley's \textit{central executive}---an attention controller that manages parallel slave systems, switching focus as task demands change. Current LLM agents lack this routing capability: the context window is a monolithic buffer with no mechanism for:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Branch detection}: Recognizing when a conversation shifts topics (``by the way, about something else...'') and requires a different set of activated memories.
+    \item \textbf{Context forking}: Creating parallel sub-contexts for independent threads of reasoning, each with its own relevant memory activations.
+    \item \textbf{Selective consolidation}: When a topic branch concludes, summarizing its findings and promoting them to Tier 3 (Episodic) before releasing the working memory capacity.
+    \item \textbf{Context merging}: Combining conclusions from parallel branches back into a unified working state.
+\end{itemize}
+
+In the completeness matrix, this maps to \textbf{Tier 2 $\times$ Layer 3 (Write/Decision)}---the management of what enters and exits the working memory projection surface. Current implementations treat this cell as passive (token budget allocation); the biological model suggests it should be an active routing system. We identify this as one of the framework's most significant unsolved problems (see Section~7).
+
 \subsection{Discrete Lifecycle State Machine}
 
 The core state machine governs Tier 3 (Episodic) with tier-specific adaptations:

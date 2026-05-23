@@ -41,4 +41,6 @@ Procedural memory (skills, workflows) requires:
     \item \textbf{Memory maintenance cost}: As corpus grows, lifecycle operations (transition checks, contradiction detection) become expensive. At what scale does active management cost more than passive degradation?
 
     \item \textbf{Evaluation methodology}: No benchmark tests the complete lifecycle end-to-end. Proposing a lifecycle-complete evaluation protocol is itself a contribution.
+
+    \item \textbf{Context routing and branching}: Current systems treat the context window as a monolithic buffer. Human working memory operates through parallel slave systems managed by a central executive that routes attention, branches on topic shifts, and merges conclusions. Implementing analogous mechanisms---topic-shift detection, context forking, selective consolidation of completed branches, and branch merging---represents the most significant unsolved problem in Tier 2 $\times$ Layer 3 of the completeness matrix. This problem is invisible in single-topic benchmarks but critical in real-world multi-topic agent interactions.
 \end{enumerate}

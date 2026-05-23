@@ -1,4 +1,4 @@
-\begin{thebibliography}{10}
+\begin{thebibliography}{13}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -27,10 +27,27 @@ Allan~M Collins and M~Ross Quillian.
 \newblock \emph{Journal of Verbal Learning and Verbal Behavior}, 8\penalty0
   (2):\penalty0 240--247, 1969.
 
-\bibitem[of~Georgia(2026)]{grady2026}
-University of~Georgia.
-\newblock Ai never forgets: Exploring users' perceptions of ai memory.
-\newblock \url{https://grady.uga.edu/research/ai-never-forgets}, 2026.
+\bibitem[Friston(2006)]{friston2006}
+Karl Friston.
+\newblock A free energy principle for the brain.
+\newblock \emph{Journal of Physiology-Paris}, 100\penalty0 (1-3):\penalty0
+  70--87, 2006.
+
+\bibitem[Han(2026)]{stagemem2026}
+Jiarui Han.
+\newblock Stagemem: Lifecycle-managed memory for language models.
+\newblock \emph{arXiv preprint arXiv:2604.16774}, 2026.
+
+\bibitem[McDaniel and Einstein(2007)]{mcdaniel2007}
+Mark~A McDaniel and Gilles~O Einstein.
+\newblock Prospective memory: An overview and synthesis of an emerging field.
+\newblock 2007.
+
+\bibitem[Nelson and Narens(1990)]{nelson1990}
+Thomas~O Nelson and Louis Narens.
+\newblock Metamemory: A theoretical framework and new findings.
+\newblock \emph{Psychology of Learning and Motivation}, 26:\penalty0 125--173,
+  1990.
 
 \bibitem[Squire(1992)]{squire1992}
 Larry~R Squire.
@@ -49,12 +66,12 @@ Mem0 Team.
 \newblock Mem0: The memory layer for ai agents.
 \newblock \url{https://mem0.ai}, 2024.
 
-\bibitem[{TODO: Full author list}(2026)]{beam2026}
+\bibitem[{TODO: Full author list}(2025)]{longmemeval2025}
 {TODO: Full author list}.
-\newblock Beyond a million tokens: Benchmarking and enhancing long-term memory
-  in llms.
-\newblock \emph{ICLR}, 2026.
-\newblock arXiv:2510.27246.
+\newblock Longmemeval: Benchmarking chat assistants on long-term interactive
+  memory.
+\newblock \emph{ICLR}, 2025.
+\newblock arXiv:2410.10813.
 
 \bibitem[Tulving(1972)]{tulving1972}
 Endel Tulving.
