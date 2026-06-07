@@ -48,6 +48,17 @@ ASK = {
     "2504.14225": "PersonaMem — evolving-preference tracking (accuracy, not intrusion rate). Context for T8 normative / preference memory eval.",
     "2601.07978": "Wolff & Bennati — Cost per Successful Query (CpSQ), per-query not per-transition. Closest cost metric to your MCT; cite as the cost-metric prior art.",
     "2605.23986": "MemForest — hierarchical efficient memory + aggregate token/throughput metrics. Cost-engineering context.",
+    # Batch 3 (2026-06-07): ICML-vol2 + direct-link classics
+    "2603.03296": "PlugMem (ICML'26) — task-agnostic PLUGIN memory: compresses raw trajectories into a facts+skills memory graph WITHOUT touching the agent. The 'don't modify the agent' stance; compare to AMF as a standalone fabric.",
+    "2606.06036": "MRAgent (ICML'26) 'Memory is Reconstructed, Not Retrieved' — associative GRAPH memory, retrieval RE-built during reasoning as evidence changes (not static retrieve-then-reason). Challenges AMF's proactive-gateway framing.",
+    "2602.01869": "ProcMEM / Skill-Pro (ICML'26, retitled) — distills episodic traces into executable Skills, verified via Non-Parametric PPO + PPO gate; 816-token footprint. Closest procedural-memory prior art to your T5.",
+    "2502.12110": "A-Mem — Zettelkasten agentic memory (LLM-driven note linking + evolution). Organization, not lifecycle; complementary to AMF. Repo already cloned; read for the evolution trigger.",
+    "2504.19413": "Mem0 — the production-memory paper. ADD/UPDATE/DELETE/NOOP write path + LoCoMo numbers you must NOT compete on. The canonical flat extracted-fact baseline.",
+    "2310.08560": "MemGPT — OS-metaphor origin (virtual context, paging core/archival memory). Foundational; the tiered-memory lineage your Storage layer descends from.",
+    "2305.10250": "MemoryBank — early long-term memory w/ Ebbinghaus-curve forgetting. One of the FIRST decay mechanisms; cite as decay prior art (predates CortexGraph).",
+    "2308.08239": "MemoChat — tuning LLMs to use 'memos' for long-range consistency. Early trained-memory-use work; context for P3 lineage.",
+    "2410.14052": "MemTree — dynamic hierarchical TREE memory (isolated convos -> schemas). Structured-memory alternative; relevant to T4 organization + TencentDB layering comparison.",
+    "2605.20833": "MemGym (ICML'26) — unifying long-horizon memory ENV across dialogue/deep-research/coding/computer-use. A SECOND agent-task arena alongside AMA-Bench; read both before fixing your eval.",
 }
 
 TIER_TITLES = {
@@ -73,6 +84,8 @@ L.append("*All PDFs are in `papers-2026-06/`. Metadata: `readinglist_manifest.js
 L.append("**How to use this:** read Tier 1 closely (they decide P1's framing), spot-check Tier 2 (they decide whether your P2/P3 novelty claims are safe), skim Tier 3. "
          "For each paper the **→ extract** line is the *one question* to answer while reading — jot the answer and it becomes a cite-and-distinguish sentence.\n")
 L.append("Reconciled positioning that this list supports: see `AMF_POSITION_RECONCILED_2026-06.md`.\n")
+L.append("**Updated 2026-06-07** with ICML-2026 vol.2 + classics (PlugMem, MRAgent, ProcMEM/Skill-Pro, A-Mem, Mem0, MemGPT, MemoryBank, MemoChat, MemTree, MemGym). "
+         "Three ICML-2026 accepts (MemDecoder, Textual SGD/TSGD, MemIncept) are **not yet on arXiv** — tracked in `papers-2026-06/WATCHLIST_no_arxiv.md` with poster links + abstracts.\n")
 
 total_new = len(by_tier[1]) + len(by_tier[2]) + len(by_tier[3])
 L.append(f"**{total_new} new PDFs downloaded** ({len(by_tier[1])} Tier-1, {len(by_tier[2])} Tier-2, {len(by_tier[3])} Tier-3) + {len(by_tier[4])} already-digested.\n")

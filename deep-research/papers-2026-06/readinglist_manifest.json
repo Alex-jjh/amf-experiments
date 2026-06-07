@@ -108,6 +108,30 @@
     "pdf_file": "2512.13564_Hu_MemoryAgeOfAgents.pdf"
   },
   {
+    "arxiv_id": "2603.03296",
+    "version": "2603.03296v1",
+    "label": "PlugMem",
+    "tier": 1,
+    "title": "PlugMem: A Task-Agnostic Plugin Memory Module for LLM Agents",
+    "authors": [
+      "Ke Yang",
+      "Zixi Chen",
+      "Xuan He",
+      "Jize Jiang",
+      "Michel Galley",
+      "Chenglong Wang",
+      "Jianfeng Gao",
+      "Jiawei Han",
+      "ChengXiang Zhai"
+    ],
+    "published": "2026-02-06T18:55:38+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "Long-term memory is essential for large language model (LLM) agents operating in complex environments, yet existing memory designs are either task-specific and non-transferable, or task-agnostic but less effective due to low task-relevance and context explosion from raw memory retrieval. We propose PlugMem, a task-agnostic plugin memory module that can be attached to arbitrary LLM agents without task-specific redesign. Motivated by the fact that decision-relevant information is concentrated as abstract knowledge rather than raw experience, we draw on cognitive science to structure episodic memories into a compact, extensible knowledge-centric memory graph that explicitly represents propositional and prescriptive knowledge. This representation enables efficient memory retrieval and reasoning over task-relevant knowledge, rather than verbose raw trajectories, and departs from other graph-based methods like GraphRAG by treating knowledge as the unit of memory access and organization instead of entities or text chunks. We evaluate PlugMem unchanged across three heterogeneous benchmarks (long-horizon conversational question answering, multi-hop knowledge retrieval, and web agent tasks). The results show that PlugMem consistently outperforms task-agnostic baselines and exceeds task-specific memory designs, while also achieving the highest information density under a unified information-theoretic analysis. Code and data are available at https://github.com/TIMAN-group/PlugMem.",
+    "pdf_url": "https://arxiv.org/pdf/2603.03296v1",
+    "abs_url": "http://arxiv.org/abs/2603.03296v1",
+    "pdf_file": "2603.03296_PlugMem.pdf"
+  },
+  {
     "arxiv_id": "2604.08224",
     "version": "2604.08224v1",
     "label": "Externalization_review",
@@ -144,6 +168,50 @@
     "pdf_file": "2604.08224_Externalization_review.pdf"
   },
   {
+    "arxiv_id": "2605.20833",
+    "version": "2605.20833v1",
+    "label": "MemGym",
+    "tier": 1,
+    "title": "MemGym: a Long-Horizon Memory Environment for LLM Agents",
+    "authors": [
+      "Wujiang Xu",
+      "Yu Wang",
+      "Kai Mei",
+      "Kaiqu Liang",
+      "Zhenting Wang",
+      "Mingyu Jin",
+      "Han Zhang",
+      "Shi-Xiong Zhang",
+      "Wenyue Hua",
+      "Sambit Sahu",
+      "Dimitris N. Metaxas"
+    ],
+    "published": "2026-05-20T07:25:33+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "Memory is a central capability for LLM agents operating across long-horizon tasks. Existing memory benchmarks predominantly evaluate retention of personalized information in multi-turn chat scenarios, overlooking the dynamic memory formation that occurs during extended agent execution. Consequently, the memory systems they produce transfer poorly to realistic agentic environments, such as coding and web navigation. We present MemGym, a benchmark for agentic memory that unifies existing agent gyms and in-house memory-grounded pipelines behind one memory-reasoning interface. MemGym spans five evaluation tracks grouped into four agentic regimes: tool-use dialogue (tau2-bench), multi-turn deep-research search (MEMGYM-DR), coding (SWE-Gym and MEMGYM-CODEQA), and computer use (WebArena-Infinity). MemGym reports memory-isolated scores that decouple memory performance from reasoning, retrieval, and tool-use ability, so memory strategies can be ranked without those confounders. Our synthetic pipelines for MEMGYM-CODEQA and MEMGYM-DR are length-controllable, ablation-verified at every stage, and tightly aligned with downstream scenarios. To make evaluation on coding environments academically tractable, we train MemRM, a lightweight reward model (Qwen3-1.7B fine-tuned with QLoRA) that scores compression quality as a fast scalar read in place of full Docker rollouts.",
+    "pdf_url": "https://arxiv.org/pdf/2605.20833v1",
+    "abs_url": "http://arxiv.org/abs/2605.20833v1",
+    "pdf_file": "2605.20833_MemGym.pdf"
+  },
+  {
+    "arxiv_id": "2606.06036",
+    "version": "2606.06036v1",
+    "label": "MRAgent_GraphMemory",
+    "tier": 1,
+    "title": "Memory is Reconstructed, Not Retrieved: Graph Memory for LLM Agents",
+    "authors": [
+      "Shuo Ji",
+      "Yibo Li",
+      "Bryan Hooi"
+    ],
+    "published": "2026-06-04T11:29:46+00:00",
+    "primary_category": "cs.AI",
+    "abstract": "Despite recent progress, LLM agents still struggle with reasoning over long interaction histories. While current memory-augmented agents rely on a static retrieve-then-reason paradigm, this rigid pipeline design prevents them from dynamically adapting memory access to intermediate evidence discovered during inference. To bridge this gap, we propose MRAgent, a framework that combines an associative memory graph with an active reconstruction mechanism. We represent memory as a Cue-Tag-Content graph, where associative tags serve as semantic bridges connecting fine-grained cues to memory contents. Operating on this structure, our active reconstruction mechanism integrates LLM reasoning directly into memory access, allowing the agent to iteratively explore and prune retrieval paths based on accumulated evidence. This ensures that memory retrieval is dynamically adapted to the reasoning context while avoiding combinatorial explosion caused by unconstrained expansion. Experiments on the LoCoMo benchmark and LongMemEval benchmark demonstrate significant improvements over strong baselines (up to 23%), while substantially reducing token and runtime cost, highlighting the effectiveness of active and associative reconstruction for long-horizon memory reasoning.",
+    "pdf_url": "https://arxiv.org/pdf/2606.06036v1",
+    "abs_url": "http://arxiv.org/abs/2606.06036v1",
+    "pdf_file": "2606.06036_MRAgent_GraphMemory.pdf"
+  },
+  {
     "arxiv_id": "2501.13956",
     "version": "2501.13956v1",
     "label": "Zep_Graphiti",
@@ -162,6 +230,47 @@
     "pdf_url": "https://arxiv.org/pdf/2501.13956v1",
     "abs_url": "http://arxiv.org/abs/2501.13956v1",
     "pdf_file": "2501.13956_Zep_Graphiti.pdf"
+  },
+  {
+    "arxiv_id": "2502.12110",
+    "version": "2502.12110v11",
+    "label": "A-Mem_paper",
+    "tier": 2,
+    "title": "A-MEM: Agentic Memory for LLM Agents",
+    "authors": [
+      "Wujiang Xu",
+      "Zujie Liang",
+      "Kai Mei",
+      "Hang Gao",
+      "Juntao Tan",
+      "Yongfeng Zhang"
+    ],
+    "published": "2025-02-17T18:36:14+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "While large language model (LLM) agents can effectively use external tools for complex real-world tasks, they require memory systems to leverage historical experiences. Current memory systems enable basic storage and retrieval but lack sophisticated memory organization, despite recent attempts to incorporate graph databases. Moreover, these systems' fixed operations and structures limit their adaptability across diverse tasks. To address this limitation, this paper proposes a novel agentic memory system for LLM agents that can dynamically organize memories in an agentic way. Following the basic principles of the Zettelkasten method, we designed our memory system to create interconnected knowledge networks through dynamic indexing and linking. When a new memory is added, we generate a comprehensive note containing multiple structured attributes, including contextual descriptions, keywords, and tags. The system then analyzes historical memories to identify relevant connections, establishing links where meaningful similarities exist. Additionally, this process enables memory evolution - as new memories are integrated, they can trigger updates to the contextual representations and attributes of existing historical memories, allowing the memory network to continuously refine its understanding. Our approach combines the structured organization principles of Zettelkasten with the flexibility of agent-driven decision making, allowing for more adaptive and context-aware memory management. Empirical experiments on six foundation models show superior improvement against existing SOTA baselines. The source code for evaluating performance is available at https://github.com/WujiangXu/A-mem, while the source code of the agentic memory system is available at https://github.com/WujiangXu/A-mem-sys.",
+    "pdf_url": "https://arxiv.org/pdf/2502.12110v11",
+    "abs_url": "http://arxiv.org/abs/2502.12110v11",
+    "pdf_file": "2502.12110_A-Mem_paper.pdf"
+  },
+  {
+    "arxiv_id": "2504.19413",
+    "version": "2504.19413v1",
+    "label": "Mem0_paper",
+    "tier": 2,
+    "title": "Mem0: Building Production-Ready AI Agents with Scalable Long-Term Memory",
+    "authors": [
+      "Prateek Chhikara",
+      "Dev Khant",
+      "Saket Aryan",
+      "Taranjeet Singh",
+      "Deshraj Yadav"
+    ],
+    "published": "2025-04-28T01:46:35+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "Large Language Models (LLMs) have demonstrated remarkable prowess in generating contextually coherent responses, yet their fixed context windows pose fundamental challenges for maintaining consistency over prolonged multi-session dialogues. We introduce Mem0, a scalable memory-centric architecture that addresses this issue by dynamically extracting, consolidating, and retrieving salient information from ongoing conversations. Building on this foundation, we further propose an enhanced variant that leverages graph-based memory representations to capture complex relational structures among conversational elements. Through comprehensive evaluations on LOCOMO benchmark, we systematically compare our approaches against six baseline categories: (i) established memory-augmented systems, (ii) retrieval-augmented generation (RAG) with varying chunk sizes and k-values, (iii) a full-context approach that processes the entire conversation history, (iv) an open-source memory solution, (v) a proprietary model system, and (vi) a dedicated memory management platform. Empirical results show that our methods consistently outperform all existing memory systems across four question categories: single-hop, temporal, multi-hop, and open-domain. Notably, Mem0 achieves 26% relative improvements in the LLM-as-a-Judge metric over OpenAI, while Mem0 with graph memory achieves around 2% higher overall score than the base configuration. Beyond accuracy gains, we also markedly reduce computational overhead compared to full-context method. In particular, Mem0 attains a 91% lower p95 latency and saves more than 90% token cost, offering a compelling balance between advanced reasoning capabilities and practical deployment constraints. Our findings highlight critical role of structured, persistent memory mechanisms for long-term conversational coherence, paving the way for more reliable and efficient LLM-driven AI agents.",
+    "pdf_url": "https://arxiv.org/pdf/2504.19413v1",
+    "abs_url": "http://arxiv.org/abs/2504.19413v1",
+    "pdf_file": "2504.19413_Mem0_paper.pdf"
   },
   {
     "arxiv_id": "2505.22101",
@@ -410,6 +519,29 @@
     "pdf_file": "2601.05171_InsideOut_MemListener.pdf"
   },
   {
+    "arxiv_id": "2602.01869",
+    "version": "2602.01869v3",
+    "label": "ProcMEM_SkillPro",
+    "tier": 2,
+    "title": "Skill-Pro: Learning Reusable Skills from Experience via Non-Parametric PPO for LLM Agents",
+    "authors": [
+      "Qirui Mi",
+      "Zhijian Ma",
+      "Mengyue Yang",
+      "Haoxuan Li",
+      "Yisen Wang",
+      "Haifeng Zhang",
+      "Jun Wang"
+    ],
+    "published": "2026-02-02T09:43:12+00:00",
+    "primary_category": "cs.AI",
+    "abstract": "LLM-driven agents excel at sequential decision-making but often rely on on-the-fly reasoning, re-deriving solutions even in recurring scenarios. This insufficient experience reuse leads to computational redundancy and instability. To bridge this gap, we propose Skill-Pro, a framework enabling agents to autonomously learn reusable procedural skills from interaction experiences without parameter updates. By formalizing a Skill-MDP, Skill-Pro transforms passive episodic narratives into executable Skills defined by activation, execution, and termination conditions to ensure executability. To achieve reliable reusability without capability degradation, we introduce Non-Parametric PPO, which leverages semantic gradients for high-quality candidate generation and a PPO Gate for robust Skill verification. Through score-based maintenance, Skill-Pro sustains compact, high-quality procedural memory. Experimental results across in-domain, cross-task, and cross-agent scenarios demonstrate that Skill-Pro achieves superior reuse rates and significant gains with extreme memory compression. Visualized evolutionary trajectories and Skill distributions further reveal how Skill-Pro transparently accumulates, refines, and reuses procedural knowledge to facilitate long-term autonomy.",
+    "pdf_url": "https://arxiv.org/pdf/2602.01869v3",
+    "abs_url": "http://arxiv.org/abs/2602.01869v3",
+    "pdf_file": "2602.01869_ProcMEM_SkillPro.pdf",
+    "note": "Originally 'ProcMEM' (ICML-vol2 list); retitled to 'Skill-Pro' in v3. Same paper."
+  },
+  {
     "arxiv_id": "2605.06527",
     "version": "2605.06527v1",
     "label": "STALE_CUPMem",
@@ -428,6 +560,49 @@
     "pdf_url": "https://arxiv.org/pdf/2605.06527v1",
     "abs_url": "http://arxiv.org/abs/2605.06527v1",
     "pdf_file": "2605.06527_STALE_CUPMem.pdf"
+  },
+  {
+    "arxiv_id": "2305.10250",
+    "version": "2305.10250v3",
+    "label": "MemoryBank_Enhancing_Large_Language",
+    "tier": 3,
+    "title": "MemoryBank: Enhancing Large Language Models with Long-Term Memory",
+    "authors": [
+      "Wanjun Zhong",
+      "Lianghong Guo",
+      "Qiqi Gao",
+      "He Ye",
+      "Yanlin Wang"
+    ],
+    "published": "2023-05-17T14:40:29+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "Revolutionary advancements in Large Language Models have drastically reshaped our interactions with artificial intelligence systems. Despite this, a notable hindrance remains-the deficiency of a long-term memory mechanism within these models. This shortfall becomes increasingly evident in situations demanding sustained interaction, such as personal companion systems and psychological counseling. Therefore, we propose MemoryBank, a novel memory mechanism tailored for LLMs. MemoryBank enables the models to summon relevant memories, continually evolve through continuous memory updates, comprehend, and adapt to a user personality by synthesizing information from past interactions. To mimic anthropomorphic behaviors and selectively preserve memory, MemoryBank incorporates a memory updating mechanism, inspired by the Ebbinghaus Forgetting Curve theory, which permits the AI to forget and reinforce memory based on time elapsed and the relative significance of the memory, thereby offering a human-like memory mechanism. MemoryBank is versatile in accommodating both closed-source models like ChatGPT and open-source models like ChatGLM. We exemplify application of MemoryBank through the creation of an LLM-based chatbot named SiliconFriend in a long-term AI Companion scenario. Further tuned with psychological dialogs, SiliconFriend displays heightened empathy in its interactions. Experiment involves both qualitative analysis with real-world user dialogs and quantitative analysis with simulated dialogs. In the latter, ChatGPT acts as users with diverse characteristics and generates long-term dialog contexts covering a wide array of topics. The results of our analysis reveal that SiliconFriend, equipped with MemoryBank, exhibits a strong capability for long-term companionship as it can provide emphatic response, recall relevant memories and understand user personality.",
+    "pdf_url": "https://arxiv.org/pdf/2305.10250v3",
+    "abs_url": "http://arxiv.org/abs/2305.10250v3",
+    "pdf_file": "2305.10250_MemoryBank_Enhancing_Large_Language.pdf"
+  },
+  {
+    "arxiv_id": "2308.08239",
+    "version": "2308.08239v2",
+    "label": "MemoChat_Tuning_LLMs_to",
+    "tier": 3,
+    "title": "MemoChat: Tuning LLMs to Use Memos for Consistent Long-Range Open-Domain Conversation",
+    "authors": [
+      "Junru Lu",
+      "Siyu An",
+      "Mingbao Lin",
+      "Gabriele Pergola",
+      "Yulan He",
+      "Di Yin",
+      "Xing Sun",
+      "Yunsheng Wu"
+    ],
+    "published": "2023-08-16T09:15:18+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "We propose MemoChat, a pipeline for refining instructions that enables large language models (LLMs) to effectively employ self-composed memos for maintaining consistent long-range open-domain conversations. We demonstrate a long-range open-domain conversation through iterative \"memorization-retrieval-response\" cycles. This requires us to carefully design tailored tuning instructions for each distinct stage. The instructions are reconstructed from a collection of public datasets to teach the LLMs to memorize and retrieve past dialogues with structured memos, leading to enhanced consistency when participating in future conversations. We invite experts to manually annotate a test set designed to evaluate the consistency of long-range conversations questions. Experiments on three testing scenarios involving both open-source and API-accessible chatbots at scale verify the efficacy of MemoChat, which outperforms strong baselines. Our codes, data and models are available here: https://github.com/LuJunru/MemoChat.",
+    "pdf_url": "https://arxiv.org/pdf/2308.08239v2",
+    "abs_url": "http://arxiv.org/abs/2308.08239v2",
+    "pdf_file": "2308.08239_MemoChat_Tuning_LLMs_to.pdf"
   },
   {
     "arxiv_id": "2309.02427",
@@ -449,6 +624,28 @@
     "pdf_file": "2309.02427_CoALA.pdf"
   },
   {
+    "arxiv_id": "2310.08560",
+    "version": "2310.08560v2",
+    "label": "MemGPT",
+    "tier": 3,
+    "title": "MemGPT: Towards LLMs as Operating Systems",
+    "authors": [
+      "Charles Packer",
+      "Sarah Wooders",
+      "Kevin Lin",
+      "Vivian Fang",
+      "Shishir G. Patil",
+      "Ion Stoica",
+      "Joseph E. Gonzalez"
+    ],
+    "published": "2023-10-12T17:51:32+00:00",
+    "primary_category": "cs.AI",
+    "abstract": "Large language models (LLMs) have revolutionized AI, but are constrained by limited context windows, hindering their utility in tasks like extended conversations and document analysis. To enable using context beyond limited context windows, we propose virtual context management, a technique drawing inspiration from hierarchical memory systems in traditional operating systems that provide the appearance of large memory resources through data movement between fast and slow memory. Using this technique, we introduce MemGPT (Memory-GPT), a system that intelligently manages different memory tiers in order to effectively provide extended context within the LLM's limited context window, and utilizes interrupts to manage control flow between itself and the user. We evaluate our OS-inspired design in two domains where the limited context windows of modern LLMs severely handicaps their performance: document analysis, where MemGPT is able to analyze large documents that far exceed the underlying LLM's context window, and multi-session chat, where MemGPT can create conversational agents that remember, reflect, and evolve dynamically through long-term interactions with their users. We release MemGPT code and data for our experiments at https://memgpt.ai.",
+    "pdf_url": "https://arxiv.org/pdf/2310.08560v2",
+    "abs_url": "http://arxiv.org/abs/2310.08560v2",
+    "pdf_file": "2310.08560_MemGPT.pdf"
+  },
+  {
     "arxiv_id": "2410.10813",
     "version": "2410.10813v2",
     "label": "LongMemEval",
@@ -468,6 +665,25 @@
     "pdf_url": "https://arxiv.org/pdf/2410.10813v2",
     "abs_url": "http://arxiv.org/abs/2410.10813v2",
     "pdf_file": "2410.10813_LongMemEval.pdf"
+  },
+  {
+    "arxiv_id": "2410.14052",
+    "version": "2410.14052v3",
+    "label": "From_Isolated_Conversations_to",
+    "tier": 3,
+    "title": "From Isolated Conversations to Hierarchical Schemas: Dynamic Tree Memory Representation for LLMs",
+    "authors": [
+      "Alireza Rezazadeh",
+      "Zichao Li",
+      "Wei Wei",
+      "Yujia Bao"
+    ],
+    "published": "2024-10-17T21:47:11+00:00",
+    "primary_category": "cs.CL",
+    "abstract": "Recent advancements in large language models have significantly improved their context windows, yet challenges in effective long-term memory management remain. We introduce MemTree, an algorithm that leverages a dynamic, tree-structured memory representation to optimize the organization, retrieval, and integration of information, akin to human cognitive schemas. MemTree organizes memory hierarchically, with each node encapsulating aggregated textual content, corresponding semantic embeddings, and varying abstraction levels across the tree's depths. Our algorithm dynamically adapts this memory structure by computing and comparing semantic embeddings of new and existing information to enrich the model's context-awareness. This approach allows MemTree to handle complex reasoning and extended interactions more effectively than traditional memory augmentation methods, which often rely on flat lookup tables. Evaluations on benchmarks for multi-turn dialogue understanding and document question answering show that MemTree significantly enhances performance in scenarios that demand structured memory management.",
+    "pdf_url": "https://arxiv.org/pdf/2410.14052v3",
+    "abs_url": "http://arxiv.org/abs/2410.14052v3",
+    "pdf_file": "2410.14052_From_Isolated_Conversations_to.pdf"
   },
   {
     "arxiv_id": "2503.23514",
