@@ -15,7 +15,7 @@ AMF organizes agent memory into eight tiers, each grounded in distinct cognitive
 2 & Working Memory & Baddeley \& Hitch (1974) & Session-scoped, capacity-bounded & Context window with active compaction \\
 3 & Episodic Memory & Tulving (1972) & State machine (decay + contradiction) & Conversation facts with lifecycle transitions \\
 4 & Semantic Memory & Collins \& Quillian (1969) & Version management (no decay) & Knowledge graph + LLM Wiki: immutable sources \emph{and} synthesized pages \\
-5 & Procedural Memory & Squire (1992) & Reinforcement (success/failure) & MCP tools, cached routines, memoization \\
+5 & Procedural Memory & Squire (1992); ACT-R compilation & Reinforcement (success/failure); training & T5a externalized (MCP tools, cached routines) + T5b internalized (model weights) \\
 6 & Prospective Memory & McDaniel \& Einstein (2007) & Completion/cancellation-driven & Task scheduler, cron, deferred intentions \\
 7 & Metamemory & Nelson \& Narens (1990) & Continuous calibration & Confidence engine, abstention gate \\
 8 & Normative Memory & Wegner (1985) & Protected (never auto-expire) & Preferences, alignment, social constraints \\
@@ -37,6 +37,19 @@ Within Semantic Memory, AMF distinguishes two sub-strata that share the same per
 \noindent The schema layer (e.g., \texttt{CLAUDE.md}, \texttt{AGENTS.md}) that governs \textit{how} the agent maintains T4b is not part of Tier 4 itself; it is an instance of Tier 8 (Normative Memory)---a protected configuration that bounds agent behavior. The full Karpathy three-layer pattern thus instantiates as: raw sources $=$ T4a, wiki $=$ T4b, schema $=$ T8.
 
 This sub-stratum split clarifies a confusion in the existing literature: systems that store ``documents'' and systems that store ``knowledge graph nodes'' are operating at different sub-strata of the same tier, not at different tiers. Both require version management (\texttt{valid\_at}/\texttt{invalid\_at}) but only T4b carries the burden of \textsc{Consolidate} and \textsc{Lint}.
+
+\subsubsection{Tier 5 Sub-strata: Externalized vs.\ Internalized Procedural Memory}
+
+A symmetric distinction applies to Tier 5 (Procedural Memory). ACT-R \cite{anderson2004} models procedural skill as \textit{compiled production rules}: declarative knowledge that, with practice, is transformed into fast, weight-encoded behavior. Current agent memory systems operationalize only half of this:
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{T5a --- Externalized procedural memory}: Tools (MCP), cached execution trajectories, memoized routines, scripted workflows. Lives \textit{outside} the model, invoked at inference time.
+    \item \textbf{T5b --- Internalized procedural memory}: Behaviors compiled \textit{into model weights} via training---e.g., a model fine-tuned to natively perform extraction, contradiction detection, abstention, or schema-fluent writing without re-receiving the protocol in its prompt.
+\end{itemize}
+
+\noindent The asymmetry is striking: every system surveyed in Section~5 implements only T5a. T5b is treated as ``base model behavior we cannot influence,'' yet the dominant cost in current production systems is precisely the per-call re-explanation of the AMF protocol via system prompts. Each contradiction-detection call, each extraction call, each abstain decision carries the schema in its context---the equivalent of re-loading procedural memory from storage on every motor action.
+
+A mature agent memory framework must therefore treat \textit{which protocol behaviors live in weights} as a first-class design choice, on par with \textit{which memories live in which tier}. Concrete model-side training targets include: SFT for typed extraction heads, distillation of cascade-contradiction pipelines into smaller models, calibration losses that make Tier 7 (Metamemory) a native weight-space property rather than a prompted behavior, and reinforcement learning with downstream-utility rewards that close the loop between writes and retrievals. We treat the systematic study of T5b as a companion contribution outside the scope of this framework paper, but emphasize that any system claiming AMF coverage should specify, per operation, whether it operates from prompt, from tool, or from weights---and the engineering tradeoffs differ sharply across the three.
 
 \subsection{Tier Interactions: The Consolidation Flow}
 
@@ -205,7 +218,7 @@ The relationship between dimensions forms a matrix: each cell represents a speci
     \item \textbf{Semantic $\times$ L1}: Bitemporal versioning (\texttt{valid\_at}/\texttt{invalid\_at})
 \end{itemize}
 
-\noindent This two-dimensional framing ensures completeness: any future memory concept can be located in the matrix by asking (1) which tier does it belong to? and (2) which layer manages it?
+\noindent This two-dimensional framing gives the matrix its diagnostic power: a system or concept is plotted by asking (1) which tier(s) does it populate? and (2) which layer(s) does it manage? The product is a coverage map, not a closed ontology---we make no claim that every conceivable memory concept must occupy a cell.
 
 \subsection{The Complete AMF Component Map}
 
@@ -223,14 +236,15 @@ Mapping the full system against both dimensions:
 \textbf{T3 Episodic} & Graph+Vector+MD files & Multi-signal score & Contradict+Decay & Pin/Archive \\
 \textbf{T4a Sources} & Immutable corpus & Index/grep + RAG & (read-only) & Curate sources \\
 \textbf{T4b Synth.} & Graph+Bitemporal+MD & Reranker & Consolidate+Lint & Browse/Edit \\
-\textbf{T5 Procedural} & MCP registry & Domain expansion & Reinforce/GC & Confirm/Reject \\
+\textbf{T5a Tools} & MCP registry & Domain expansion & Reinforce/GC & Confirm/Reject \\
+\textbf{T5b Weights} & Fine-tuned heads/adapters & Native protocol invocation & SFT/distill/RL & Approve checkpoint \\
 \textbf{T6 Prospective} & Scheduler store & Trigger match & Schedule/Cancel & Set reminders \\
 \textbf{T7 Metamemory} & Confidence DB & Abstain gate & Record outcome & View confidence \\
 \textbf{T8 Normative} & Protected store & Constraint filter & Write-protect & Set preferences \\
 \bottomrule
 \end{tabular}
-\caption{The 8-Tier $\times$ 4-Layer completeness matrix. Each cell represents a concrete engineering concern.}
+\caption{The 8-Tier $\times$ 4-Layer coverage matrix. Each cell represents a concrete engineering concern.}
 \label{tab:matrix}
 \end{table}
 
-\noindent This matrix is the \textit{completeness guarantee} of the AMF framework: if a memory concept cannot be placed in this matrix, the framework is incomplete. Conversely, every cell that currently has no implementation represents a known gap and future work item.
+\noindent This matrix is the \textit{coverage instrument} of the AMF framework: plotting a system against the grid makes its implemented cells and its empty cells equally visible. Cells that are empty across \emph{all} surveyed systems---notably Prospective$\times$Write, Metamemory$\times$Transparency, and the Normative row---are the framework's primary diagnostic output: named, addressable gaps rather than a claim of exhaustiveness.

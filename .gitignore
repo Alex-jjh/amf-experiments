@@ -20,3 +20,7 @@ experiment_output.log
 # Downloaded paper PDFs — reproducible via deep-research/papers-2026-06/fetch_metadata.py
 deep-research/papers-2026-06/*.pdf
 deep-research/_test_*.pdf
+
+# LaTeX build artifacts
+*.fdb_latexmk
+*.fls

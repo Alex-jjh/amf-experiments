@@ -2,61 +2,47 @@
 
 \subsection{The Fragmentation Problem}
 
-The 2024--2026 period has witnessed an explosion of agent memory systems: Mem0 \cite{mem0}, Letta/MemGPT \cite{letta2023}, CortexGraph, Zep/Graphiti, StageMem \cite{stagemem2026}, AMV-L, A-Mem, MemoryOS, Cognee, and numerous others. Each addresses a genuine engineering need, yet they share no common vocabulary, no shared evaluation methodology, and no unifying theoretical foundation. A researcher seeking to understand the field must navigate 15+ independent systems, each proposing its own taxonomy, its own metrics, and its own architectural abstractions.
+The 2024--2026 period has witnessed an explosion of agent memory systems: Mem0 \cite{mem0}, Letta/MemGPT \cite{letta2023}, CortexGraph, Zep/Graphiti \cite{zep2025}, StageMem \cite{stagemem2026}, AMV-L, A-Mem \cite{amem2025}, MemoryOS \cite{memoryos2025}, MemOS \cite{memos2025}, Cognee, and numerous others. Each addresses a genuine engineering need, yet they share no common vocabulary and no shared evaluation methodology. A researcher seeking to understand the field must navigate 15+ independent systems, each proposing its own taxonomy, its own metrics, and its own architectural abstractions.
 
 This fragmentation creates three practical problems:
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{Incomparable systems.} Without shared dimensions, it is impossible to determine whether System A is ``better'' than System B---they may not even be solving the same problem. Mem0 reports 92.5\% on LoCoMo while independent evaluation shows 49\% on LongMemEval \cite{longmemeval2025}; these numbers cannot be reconciled without a common framework.
+    \item \textbf{Incomparable systems.} Without shared dimensions, it is hard to determine whether System A is ``better'' than System B---they may not even be solving the same problem. Vendor self-reports compound this: Mem0 reports 92.5\% on LoCoMo, yet independent replication places comparable systems far lower (e.g., a Zep self-report of 94.7\% corrected to 58.4\% under audited re-evaluation \cite{zep2025,longmemeval2025}). Such numbers cannot be reconciled without a common frame of reference.
 
-    \item \textbf{Reinvented wheels.} Each system re-derives basic abstractions (decay, retrieval, consolidation) from scratch. The STALE benchmark \cite{stale2026} reveals that most memory systems achieve $<$20\% on implicit conflict detection---a problem cognitive science solved conceptually decades ago through reconsolidation theory.
+    \item \textbf{Reinvented wheels.} Each system re-derives basic abstractions (decay, retrieval, consolidation) from scratch. The STALE benchmark \cite{stale2026} reveals that most memory systems achieve $<$20\% on implicit conflict detection---a problem cognitive science characterized decades ago through reconsolidation theory.
 
-    \item \textbf{Invisible gaps.} Without a completeness framework, the field cannot systematically identify what remains unsolved. Our analysis reveals that no system implements prospective memory (future intentions), metamemory (confidence calibration), or principled cascade invalidation---yet these are well-established cognitive functions with direct engineering analogs.
+    \item \textbf{Invisible gaps.} Without a coverage instrument, the field cannot systematically see what remains unaddressed. Our analysis finds that prospective memory (future intentions), metamemory (confidence calibration), and normative memory (protected preferences) are absent as first-class concerns from essentially every surveyed system and taxonomy---yet they are well-established cognitive functions with direct engineering analogs.
 \end{enumerate}
 
-\subsection{Our Approach: Framework from First Principles}
+\subsection{A Crowded Lane, and What Is Actually Missing}
 
-Rather than proposing yet another system, we step back and ask: \textit{what is the complete space of agent memory?} We approach this question through three converging lenses:
+We are not the first to respond to fragmentation with a survey or taxonomy. By mid-2026 the subfield already contains several unifying treatments: Hu et al.'s forms$\times$functions$\times$dynamics lens \cite{hu2025survey}, Du et al.'s representation$\times$operation taxonomy \cite{du2025rethinking}, Wu et al.'s ``three-dimension, eight-quadrant'' organization \cite{wu2025humanmemory}, the cognitive-neuroscience-grounded surveys of \cite{liu2025aibrain,jia2026hippocampus}, the externalization review of \cite{zhou2026externalization}, and empirical analyses of agentic-memory evaluation \cite{jiang2026anatomy}. We do \emph{not} claim to introduce the idea of a unifying account of memory; that lane is well populated.
 
+What none of these provides is an \emph{enumerable coverage instrument}: an explicit cross-product of \textit{what} is remembered against \textit{how} it is engineered, usable to audit any system cell-by-cell and to surface systematically under-populated cells. Existing taxonomies cross representation against operation, or memory-type against dynamics, but (i) stop short of an explicit tier$\times$layer grid; (ii) omit user-facing transparency as an axis; and (iii) treat prospective, metamemory, and normative memory as out of scope. These three omissions are precisely where the field's blind spots live.
+
+\subsection{Our Approach: A Coverage Matrix, Not a New Ontology}
+
+We organize agent memory along two axes whose individual tiers are largely inherited from the cognitive-science lineage \cite{tulving1972,squire1992,baddeley1974,mcdaniel2007,nelson1990,sumers2024coala}---we make no claim to having discovered the memory \emph{types}---and whose value lies in their \textit{cross-product}:
 \begin{itemize}[leftmargin=*]
-    \item \textbf{Cognitive science}: What distinct memory systems does the human brain maintain, and what are their lifecycle semantics? (Tulving \cite{tulving1972}, Squire \cite{squire1992}, Baddeley \cite{baddeley1974}, McDaniel \& Einstein \cite{mcdaniel2007}, Nelson \& Narens \cite{nelson1990})
-    \item \textbf{Computational neuroscience}: What unifying principle governs memory creation, maintenance, and forgetting? (Friston's Free Energy Principle \cite{friston2006}: memory as prediction error minimization)
-    \item \textbf{Engineering survey}: What do 15 existing systems actually implement, and what dimensions do they collectively miss?
+    \item \textbf{8 content tiers} (what is remembered): Sensory Buffer, Working Memory, Episodic, Semantic, Procedural, Prospective, Metamemory, Normative.
+    \item \textbf{4 engineering layers} (how it is managed): Storage/Organization, Read/Retrieval, Write/Decision, and---the axis prior taxonomies omit---\textbf{User/Transparency}.
 \end{itemize}
 
-The remarkable finding is that these three lenses \textit{independently converge} on the same architectural principles: multi-tiered storage with distinct persistence semantics, activation-based retrieval with principled decay, consolidation from episodic to semantic via background processes, and explicit lifecycle management. This convergence---from biology, mathematics, and engineering simultaneously---provides unusually strong foundations for a unifying framework.
-
-\subsection{The Completeness Assertion}
-
-We propose a two-dimensional framework:
-\begin{itemize}[leftmargin=*]
-    \item \textbf{8 content tiers} (what is remembered): Sensory Buffer, Working Memory, Episodic Memory, Semantic Memory, Procedural Memory, Prospective Memory, Metamemory, Normative Memory---each grounded in a distinct cognitive science origin with distinct lifecycle requirements.
-    \item \textbf{4 engineering layers} (how it is managed): Storage/Organization, Read/Retrieval, Write/Decision, User/Transparency---the universal pipeline every memory item traverses regardless of tier.
-\end{itemize}
-
-Together these form an 8$\times$4 \textit{completeness matrix} with 32 cells. We make the following assertion:
-
-\begin{quote}
-\textit{Any agent memory concept---from any existing system, any published paper, or any future proposal---can be located within this matrix. A concept that cannot be placed indicates either a gap in the framework requiring extension, or a concept that is not genuinely about memory.}
-\end{quote}
-
-We validate this claim by demonstrating that all 15 surveyed systems, all 30+ cognitive memory types from the literature, and all 12 current benchmarks can be precisely positioned within the matrix.
+Together these form an 8$\times$4 grid of 32 cells. We position the matrix not as a claim about the boundaries of memory, but as a \textbf{diagnostic instrument}: a coverage map against which existing systems can be plotted to reveal which cells they implement and which they leave empty. We deliberately avoid the stronger assertion that \textit{every} conceivable memory concept must map to a cell---such a universality claim is unfalsifiable and is not what makes the instrument useful. Its usefulness is the inverse: it makes the field's empty cells---Prospective$\times$Write, Metamemory$\times$Transparency, Normative$\times$anything---visible and addressable.
 
 \subsection{Contributions}
 
-This paper makes five contributions:
-
 \begin{enumerate}[leftmargin=*]
-    \item \textbf{A unified theoretical framework} for agent memory derived from cognitive science, computational neuroscience (Free Energy Principle), and category theory (Memory Evolutive Systems), organized as an 8-tier $\times$ 4-layer completeness matrix.
+    \item \textbf{A coverage matrix} for agent memory: an explicit 8-tier $\times$ 4-layer cross-product, distinguished from prior taxonomies \cite{hu2025survey,du2025rethinking,wu2025humanmemory} by (a) being an enumerable tier$\times$layer grid rather than a flat type list, (b) elevating User/Transparency to a first-class axis, and (c) admitting Prospective, Metamemory, and Normative memory as first-class tiers.
 
-    \item \textbf{A systematic survey and positioning} of 15 existing agent memory systems within the framework, revealing both their coverage and their collective blind spots.
+    \item \textbf{A systematic positioning} of 15 existing systems within the matrix, used as an audit that surfaces collective blind spots rather than ranking systems.
 
-    \item \textbf{10 universal memory operations} with biological analogs, providing a shared vocabulary for the field.
+    \item \textbf{Eleven universal memory operations} with biological analogs, offering shared vocabulary across the cells.
 
-    \item \textbf{A composite evaluation protocol} with four novel lifecycle-specific metrics (SIR, STA, AP, MCT) addressing dimensions no current benchmark covers in isolation.
+    \item \textbf{A lifecycle-aware evaluation protocol} with four metrics---Staleness Intrusion Rate (SIR), State Transition Accuracy (STA), Archival Precision (AP), and Maintenance Cost per Transition (MCT)---that target the management \emph{process} rather than downstream recall, a dimension current benchmarks do not isolate.
 
-    \item \textbf{Identification of critical unsolved gaps}: prospective memory, metamemory, cascade invalidation, and principled lifecycle management---articulated as a concrete research agenda.
+    \item \textbf{A concrete research agenda}: the empty cells (prospective, metamemory, normative, cascade invalidation, principled lifecycle) articulated as named, addressable gaps.
 \end{enumerate}
 
 \subsection{Scope and Relationship to Implementation}
 
-This paper is deliberately a \textit{framework contribution}, not a systems contribution. We propose the theoretical structure and validate it through comprehensive survey. As a proof of concept, we briefly describe one instantiation of the framework's Tier 3 (Episodic Memory) using a discrete lifecycle state machine---released as open-source software---but detailed algorithmic contributions and experimental evaluation are deferred to a companion paper. The framework stands independently of any single implementation; its value is as a compass for the field, not as advocacy for a particular system.
+This paper is deliberately a \textit{framework contribution}. We propose the coverage instrument and validate it by audit, not by claiming superiority of any one system. As a proof of concept we sketch one instantiation of the matrix's Tier~3 (Episodic) cell using a discrete, recoverable lifecycle state machine---released as open-source---but its algorithmic details and experimental evaluation are deferred to a companion systems paper. The matrix's value is as a compass for the field, not as advocacy for a particular implementation.

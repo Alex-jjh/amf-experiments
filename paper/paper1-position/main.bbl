@@ -1,4 +1,4 @@
-\begin{thebibliography}{15}
+\begin{thebibliography}{27}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -9,6 +9,13 @@
 John~R Anderson.
 \newblock Acquisition of cognitive skill.
 \newblock \emph{Psychological Review}, 89\penalty0 (4):\penalty0 369, 1982.
+
+\bibitem[Anderson et~al.(2004)Anderson, Bothell, Byrne, Douglass, Lebiere, and
+  Qin]{anderson2004}
+John~R Anderson, Daniel Bothell, Michael~D Byrne, Scott Douglass, Christian
+  Lebiere, and Yulin Qin.
+\newblock An integrated theory of the mind.
+\newblock \emph{Psychological Review}, 111\penalty0 (4):\penalty0 1036, 2004.
 
 \bibitem[Baddeley and Hitch(1974)]{baddeley1974}
 Alan~D Baddeley and Graham Hitch.
@@ -33,16 +40,39 @@ Allan~M Collins and M~Ross Quillian.
 \newblock \emph{Journal of Verbal Learning and Verbal Behavior}, 8\penalty0
   (2):\penalty0 240--247, 1969.
 
-\bibitem[Friston(2006)]{friston2006}
-Karl Friston.
-\newblock A free energy principle for the brain.
-\newblock \emph{Journal of Physiology-Paris}, 100\penalty0 (1-3):\penalty0
-  70--87, 2006.
+\bibitem[Du et~al.(2025)Du, Huang, Zheng, Wang, Montella, Lapata, Wong, and
+  Pan]{du2025rethinking}
+Yiming Du, Wenyu Huang, Danna Zheng, Zhaowei Wang, Sebastien Montella, Mirella
+  Lapata, Kam-Fai Wong, and Jeff~Z. Pan.
+\newblock Rethinking memory in llm-based agents: Representations, operations,
+  and emerging topics.
+\newblock \emph{arXiv preprint arXiv:2505.00675}, 2025.
 
 \bibitem[Han(2026)]{stagemem2026}
 Jiarui Han.
 \newblock Stagemem: Lifecycle-managed memory for language models.
 \newblock \emph{arXiv preprint arXiv:2604.16774}, 2026.
+
+\bibitem[Hu et~al.(2025)]{hu2025survey}
+Yuyang Hu et~al.
+\newblock Memory in the age of ai agents.
+\newblock \emph{arXiv preprint arXiv:2512.13564}, 2025.
+
+\bibitem[Jia et~al.(2026)]{jia2026hippocampus}
+Jia et~al.
+\newblock The ai hippocampus: How far are we from human memory?
+\newblock \emph{arXiv preprint arXiv:2601.09113}, 2026.
+
+\bibitem[Jiang et~al.(2026)]{jiang2026anatomy}
+Jiang et~al.
+\newblock Anatomy of agentic memory: Taxonomy and empirical analysis of
+  evaluation and system limitations.
+\newblock \emph{arXiv preprint arXiv:2602.19320}, 2026.
+
+\bibitem[Kang et~al.(2025)]{memoryos2025}
+Jiazheng Kang et~al.
+\newblock Memory os of ai agent.
+\newblock \emph{arXiv preprint arXiv:2506.06326}, 2025.
 
 \bibitem[Karpathy(2026)]{karpathy2026_llmwiki}
 Andrej Karpathy.
@@ -50,6 +80,17 @@ Andrej Karpathy.
 \newblock
   \url{https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f},
   2026.
+
+\bibitem[Li et~al.(2025)Li, Song, Wang, et~al.]{memos2025}
+Zhiyu Li, Shichao Song, Hanyu Wang, et~al.
+\newblock Memos: A memory os for ai system.
+\newblock \emph{arXiv preprint arXiv:2507.03724}, 2025.
+
+\bibitem[Liang et~al.(2025)]{liu2025aibrain}
+Sheng Liang et~al.
+\newblock Ai meets brain: A unified survey on memory systems from cognitive
+  neuroscience to autonomous agents.
+\newblock \emph{arXiv preprint arXiv:2512.23343}, 2025.
 
 \bibitem[McDaniel and Einstein(2007)]{mcdaniel2007}
 Mark~A McDaniel and Gilles~O Einstein.
@@ -62,12 +103,26 @@ Thomas~O Nelson and Louis Narens.
 \newblock \emph{Psychology of Learning and Motivation}, 26:\penalty0 125--173,
   1990.
 
+\bibitem[Rasmussen et~al.(2025)Rasmussen, Paliychuk, Beauvais, Ryan, and
+  Chalef]{zep2025}
+Preston Rasmussen, Pavlo Paliychuk, Travis Beauvais, Jack Ryan, and Daniel
+  Chalef.
+\newblock Zep: A temporal knowledge graph architecture for agent memory.
+\newblock \emph{arXiv preprint arXiv:2501.13956}, 2025.
+
 \bibitem[Squire(1992)]{squire1992}
 Larry~R Squire.
 \newblock Memory and the hippocampus: A synthesis from findings with rats,
   monkeys, and humans.
 \newblock \emph{Psychological Review}, 99\penalty0 (2):\penalty0 195--231,
   1992.
+
+\bibitem[Sumers et~al.(2024)Sumers, Yao, Narasimhan, and
+  Griffiths]{sumers2024coala}
+Theodore~R. Sumers, Shunyu Yao, Karthik Narasimhan, and Thomas~L. Griffiths.
+\newblock Cognitive architectures for language agents.
+\newblock \emph{Transactions on Machine Learning Research (arXiv:2309.02427)},
+  2024.
 
 \bibitem[Team(2023)]{letta2023}
 Letta Team.
@@ -90,5 +145,24 @@ Mem0 Team.
 Endel Tulving.
 \newblock Episodic and semantic memory.
 \newblock \emph{Organization of memory}, 1972.
+
+\bibitem[Wu et~al.(2025)Wu, Liang, Zhang, Wang, Zhang, Guo, Tang, and
+  Liu]{wu2025humanmemory}
+Yaxiong Wu, Sheng Liang, Chen Zhang, Yichao Wang, Yongyue Zhang, Huifeng Guo,
+  Ruiming Tang, and Yong Liu.
+\newblock From human memory to ai memory: A survey on memory mechanisms in the
+  era of llms.
+\newblock \emph{arXiv preprint arXiv:2504.15965}, 2025.
+
+\bibitem[Xu et~al.(2025)Xu, Liang, Mei, Gao, Tan, and Zhang]{amem2025}
+Wujiang Xu, Zujie Liang, Kai Mei, Hang Gao, Juntao Tan, and Yongfeng Zhang.
+\newblock A-mem: Agentic memory for llm agents.
+\newblock \emph{arXiv preprint arXiv:2502.12110}, 2025.
+
+\bibitem[Zhou et~al.(2026)Zhou, Chai, Chen, et~al.]{zhou2026externalization}
+Chenyu Zhou, Huacan Chai, Wenteng Chen, et~al.
+\newblock Externalization in llm agents: A unified review of memory, skills,
+  protocols and harness engineering.
+\newblock \emph{arXiv preprint arXiv:2604.08224}, 2026.
 
 \end{thebibliography}
